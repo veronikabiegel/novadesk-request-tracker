@@ -41,6 +41,24 @@ Voorbeelden:
 pytest
 ```
 
-## Opmerking
+## Projectmanagement
 
-Deze documentatie is nog niet volledig. Vul ze aan tijdens de projectopdracht.
+De werkzaamheden voor de NovaDesk Request Tracker worden opgevolgd via GitHub Issues en een GitHub Project Board.
+
+- [GitHub Issues](https://github.com/veronikabiegel/novadesk-request-tracker/issues)
+- [GitHub Project Board](https://github.com/users/veronikabiegel/projects/2)
+- [GitHub Labels](https://github.com/veronikabiegel/novadesk-request-tracker/labels)
+
+Het Project Board bestaat uit vijf statussen:
+
+- Backlog
+- Te onderzoeken
+- In onderzoek
+- Gedocumenteerd
+- Afgewerkt
+
+### Project Board
+
+![GitHub Project Board](screenshots/github/11-project-board.png)
+
+

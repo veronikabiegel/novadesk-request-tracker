@@ -1254,3 +1254,182 @@ Onderstaande tabel geeft een samenvatting van de vijf onderzochte gebruikersklac
 Alle vijf gebruikersklachten werden onderzocht, gedocumenteerd en geregistreerd als afzonderlijke GitHub Issues.
 
 De vastgestelde problemen werden nog niet opgelost. De GitHub Issues dienen voor verdere technische opvolging en projectmanagement.
+
+## 9. Conclusie
+
+Tijdens dit onderzoek werden vijf gebruikersklachten van de NovaDesk Request Tracker onderzocht, gereproduceerd en gedocumenteerd.
+
+De klachten hebben betrekking op verschillende aspecten van de applicatie:
+
+- Functionele correctheid.
+- Gebruiksvriendelijkheid.
+- Rollen, rechten en governance.
+- Logging en monitoring.
+- Technische betrouwbaarheid.
+
+### 9.1 Belangrijkste bevindingen
+
+Uit het onderzoek blijkt dat de applicatie bruikbaar is, maar verschillende functionele en technische beperkingen bevat.
+
+De belangrijkste bevindingen zijn:
+
+- De zoekfunctie geeft onvolledige resultaten en vertoont problemen bij het wissen van zoektermen.
+- De status Resolved wordt niet correct opgeslagen.
+- Na het succesvol aanmaken van een aanvraag ontbreekt een duidelijke bevestigingsmelding.
+- Onvolledige aanvraagformulieren kunnen een HTTP 500-fout veroorzaken.
+- Gebruikers met de Viewer-rol krijgen bewerkingsknoppen te zien, hoewel zij geen bewerkingsrechten hebben.
+- Gebruikers met de Viewer-rol kunnen nieuwe aanvragen aanmaken, wat vragen oproept over de consistentie van de toegangsrechten.
+- De healthcheck blijft een succesvolle status teruggeven nadat een technische applicatiefout is opgetreden.
+- De onderzochte request metric biedt onvoldoende informatie om specifieke HTTP-fouten en responstijden op te volgen.
+
+### 9.2 Impact op de organisatie
+
+De vastgestelde problemen kunnen gevolgen hebben voor verschillende medewerkers binnen NovaDesk.
+
+Functionele problemen kunnen leiden tot vertragingen, onjuiste informatie en bijkomende administratieve werkzaamheden.
+
+Usabilityproblemen kunnen onzekerheid veroorzaken bij gebruikers en leiden tot bijkomende ondersteuningsvragen.
+
+Onduidelijke toegangsrechten kunnen het vertrouwen in de applicatie verminderen en vormen een aandachtspunt voor governance.
+
+Beperkte monitoring bemoeilijkt het tijdig detecteren en analyseren van technische incidenten door IT Support.
+
+### 9.3 Aanbevelingen
+
+Op basis van het onderzoek worden volgende verbeteringen aanbevolen:
+
+- De zoekfunctionaliteit verbeteren.
+- De verwerking van statuswijzigingen corrigeren.
+- Duidelijke bevestigingsmeldingen toevoegen.
+- Formuliervalidatie en foutmeldingen verbeteren.
+- De rechten van gebruikersrollen verduidelijken en consistent toepassen.
+- De healthcheck uitbreiden met relevante technische controles.
+- De beschikbare metrics uitbreiden.
+- Logging en monitoring verder documenteren.
+- Technische incidenten opvolgen via GitHub Issues.
+
+### 9.4 Verdere opvolging
+
+De vijf onderzochte klachten werden geregistreerd als afzonderlijke GitHub Issues.
+
+De vastgestelde problemen werden tijdens deze onderzoeksfase niet opgelost. De onderzoeksresultaten, bewijsstukken en aanbevelingen vormen de basis voor verdere technische opvolging.
+
+De voortgang wordt centraal bijgehouden via het GitHub Project Board.
+
+## 10. Bronnen
+
+Voor dit onderzoek werden volgende bronnen gebruikt:
+
+### 10.1 Projectdocumentatie
+
+- 01. Projectbrief.pdf
+- 02. Klachtenbundel.pdf
+- 03. Beoordelingsrubric.pdf
+
+### 10.2 Applicatie
+
+- NovaDesk Request Tracker.
+- Oorspronkelijke broncode van de applicatie.
+- Lokale Flask-omgeving.
+- SQLite-database met demonstratiegegevens.
+
+### 10.3 Eigen onderzoek
+
+- Functionele tests van de applicatie.
+- Tests met verschillende gebruikersrollen.
+- Browser Developer Tools.
+- Flask-terminal en applicatielogs.
+- Healthcheck-endpoint `/health`.
+- Metrics-endpoint `/metrics`.
+- Screenshots van de uitgevoerde tests.
+
+### 10.4 GitHub
+
+- [GitHub Repository](https://github.com/veronikabiegel/novadesk-request-tracker)
+- [GitHub Issues](https://github.com/veronikabiegel/novadesk-request-tracker/issues)
+- [GitHub Labels](https://github.com/veronikabiegel/novadesk-request-tracker/labels)
+- [GitHub Project Board](https://github.com/users/veronikabiegel/projects/2)
+
+## 11. Projectmanagement en opvolging
+
+### 11.1 Doelstelling
+
+De werkzaamheden binnen het NovaDesk Request Tracker-project worden opgevolgd via GitHub Issues en een centraal GitHub Project Board.
+
+Hierdoor kunnen gebruikersklachten, technische werkzaamheden, documentatie en prioriteiten op een gestructureerde manier worden beheerd.
+
+### 11.2 GitHub Issues
+
+In totaal werden acht GitHub Issues aangemaakt.
+
+| Issue | Onderwerp | Categorie | Prioriteit |
+|---|---|---|---|
+| [#1](https://github.com/veronikabiegel/novadesk-request-tracker/issues/1) | K-003 – Zoekfunctie | Functionele bug | Hoog |
+| [#2](https://github.com/veronikabiegel/novadesk-request-tracker/issues/2) | K-006 – Statuswijziging | Functionele bug | Hoog |
+| [#3](https://github.com/veronikabiegel/novadesk-request-tracker/issues/3) | K-002 – Bevestigingsmelding | Usability | Gemiddeld |
+| [#4](https://github.com/veronikabiegel/novadesk-request-tracker/issues/4) | K-004 – Viewerrechten | Governance | Hoog |
+| [#5](https://github.com/veronikabiegel/novadesk-request-tracker/issues/5) | K-011 – Healthcheck | Logging en monitoring | Gemiddeld |
+| [#6](https://github.com/veronikabiegel/novadesk-request-tracker/issues/6) | Documentation and onboarding | Documentatie | Gemiddeld |
+| [#7](https://github.com/veronikabiegel/novadesk-request-tracker/issues/7) | Docker containerization and setup | Docker | Hoog |
+| [#8](https://github.com/veronikabiegel/novadesk-request-tracker/issues/8) | CI/CD, logging and monitoring | Technische verbetering | Hoog |
+
+### 11.3 GitHub Labels
+
+GitHub Labels worden gebruikt om Issues te classificeren volgens onderwerp, type melding en prioriteit.
+
+Hierdoor kunnen werkzaamheden gemakkelijker gefilterd en opgevolgd worden.
+
+![GitHub Labels](../screenshots/github/01-issue-labels.png)
+
+### 11.4 Overzicht GitHub Issues
+
+Onderstaande screenshot toont het overzicht van de geregistreerde GitHub Issues.
+
+![GitHub Issues](../screenshots/github/02-complaint-issues.png)
+
+### 11.5 GitHub Project Board
+
+Het Project Board biedt een centraal overzicht van de werkzaamheden en hun voortgang.
+
+Het Project Board is beschikbaar via:
+
+[Open GitHub Project Board](https://github.com/users/veronikabiegel/projects/2)
+
+### 11.6 Projectworkflow
+
+Het Project Board bestaat uit vijf statuskolommen.
+
+| Status | Betekenis |
+|---|---|
+| Backlog | Geregistreerde werkzaamheden die nog niet gestart zijn. |
+| Te onderzoeken | Werkzaamheden die geselecteerd zijn voor onderzoek. |
+| In onderzoek | Werkzaamheden die momenteel uitgevoerd worden. |
+| Gedocumenteerd | Onderzochte werkzaamheden waarvan de resultaten gedocumenteerd zijn. |
+| Afgewerkt | Werkzaamheden die volledig uitgevoerd en gecontroleerd zijn. |
+
+### 11.7 Bewijsstukken Project Board
+
+#### Project Board-overzicht
+
+![GitHub Project Board](../screenshots/github/11-project-board.png)
+
+#### Configuratie van projectstatussen
+
+![Project status settings](../screenshots/github/12-project-status-settings.png)
+
+#### GitHub Issue gekoppeld aan Project Board
+
+![Linked GitHub Issue](../screenshots/github/13-project-linked-issue.png)
+
+#### Project Board gekoppeld aan repository
+
+![Repository project link](../screenshots/github/14-project-repository-link.png)
+
+### 11.8 Conclusie projectmanagement
+
+Door gebruik te maken van GitHub Issues, labels, prioriteiten en een Project Board worden de werkzaamheden op een gestructureerde en transparante manier opgevolgd.
+
+De koppeling tussen gebruikersklachten, onderzoeksresultaten, bewijsstukken en GitHub Issues zorgt voor traceerbaarheid.
+
+Het Project Board wordt gedurende de verdere uitvoering van het project bijgewerkt.
+
