@@ -155,7 +155,7 @@ De zoekfunctie kan op verschillende manieren verbeterd worden:
 
 ### 3.11 Gekoppelde GitHub Issue
 
-**Voorgestelde titel:** K-003 – Search functionality returns incomplete results and fails to reset request list
+**GitHub Issue:** [#1 – K-003 – Search functionality returns incomplete results and fails to reset request list](https://github.com/veronikabiegel/novadesk-request-tracker/issues/1)
 
 **GitHub Issue:** Nog aan te maken.
 
@@ -381,9 +381,7 @@ De volgende verbeteringen kunnen overwogen worden:
 
 ### 4.11 Gekoppelde GitHub Issue
 
-**Voorgestelde titel:** K-006 – Resolved status is not saved and update feedback is unclear
-
-**GitHub Issue:** Nog aan te maken.
+**GitHub Issue:** [#2 – K-006 – Resolved status is not saved and update feedback is unclear](https://github.com/veronikabiegel/novadesk-request-tracker/issues/2)
 
 ### 4.12 Conclusie
 
@@ -614,11 +612,7 @@ De volgende verbeteringen kunnen overwogen worden:
 
 ### 5.11 Gekoppelde GitHub Issue
 
-**Voorgestelde titel:** K-002 – Missing confirmation message after creating a request
-
-**GitHub Issue:** Nog aan te maken.
-
-**Mogelijke aanvullende GitHub Issue:** Incomplete request form results in HTTP 500 instead of validation feedback.
+**GitHub Issue:** [#3 – K-002 – Missing confirmation message after creating a request](https://github.com/veronikabiegel/novadesk-request-tracker/issues/3)
 
 ### 5.12 Conclusie
 
@@ -633,3 +627,630 @@ Hoewel de applicatie bepaalde ongeldige invoer correct weigert, is de communicat
 Positief is dat invoer die uitsluitend uit spaties bestaat als leeg beschouwd wordt en dat de algemene foutpagina een eenvoudige vormgeving heeft.
 
 De belangrijkste verbeterpunten zijn het voorzien van duidelijke bevestigingsmeldingen, gebruiksvriendelijke formuliervalidatie en een betere afhandeling van verwachte invoerfouten.
+
+## 6. K-004 – Viewer ziet knop die hij niet lijkt te mogen gebruiken
+
+### 6.1 Oorspronkelijke klacht
+
+De gebruiker met de rol Viewer merkt op dat er een knop zichtbaar is waarmee aanvragen bewerkt kunnen worden.
+
+Wanneer de gebruiker deze functionaliteit probeert te gebruiken, wordt de actie geweigerd.
+
+Hierdoor ontstaat onduidelijkheid over welke functionaliteiten beschikbaar zijn voor gebruikers met de rol Viewer.
+
+### 6.2 Type melding
+
+- **Primaire classificatie:** rechten, rollen en governance.
+- **Secundaire classificatie:** usabilityprobleem en mogelijk autorisatieprobleem.
+- **Betrokken functionaliteit:** toegangscontrole, gebruikersrollen en het beheren van klantaanvragen.
+
+### 6.3 Onderzochte stappen
+
+Tijdens mijn onderzoek heb ik de functionaliteiten van de applicatie getest met een gebruikersaccount met de rol Viewer.
+
+1. Inloggen als Viewer.
+2. Navigeren naar het aanvragenoverzicht.
+3. Controleren of de Edit-knop zichtbaar is.
+4. Op Edit klikken vanuit het aanvragenoverzicht.
+5. De weergegeven foutmelding onderzoeken.
+6. De detailpagina van een bestaande aanvraag openen.
+7. Controleren of de Edit-knop ook daar zichtbaar is.
+8. Proberen de aanvraag vanuit de detailpagina te bewerken.
+9. Een nieuwe aanvraag aanmaken als Viewer.
+10. Proberen de nieuw aangemaakte aanvraag te bewerken.
+11. De resultaten van de verschillende acties vergelijken.
+
+### 6.4 Verwacht gedrag
+
+Een gebruiker met uitsluitend leesrechten zou aanvragen moeten kunnen bekijken, maar niet aanmaken of wijzigen.
+
+Ik verwacht dat:
+
+- De Viewer bestaande aanvragen kan bekijken.
+- Knoppen voor niet-toegestane acties verborgen of uitgeschakeld worden.
+- De applicatie ongeoorloofde wijzigingen weigert.
+- De Viewer geen nieuwe aanvragen kan aanmaken indien deze rol uitsluitend leesrechten heeft.
+- Een eventuele foutmelding duidelijk aangeeft dat de gebruiker onvoldoende rechten heeft.
+- De toegangsrechten consistent toegepast worden binnen de volledige applicatie.
+
+### 6.5 Effectief gedrag
+
+Tijdens mijn onderzoek heb ik verschillende problemen en positieve aspecten vastgesteld.
+
+#### Probleem 1 – Edit-knop zichtbaar in het aanvragenoverzicht
+
+Wanneer ik ingelogd ben als Viewer, is de Edit-knop zichtbaar in het algemene aanvragenoverzicht.
+
+Wanneer ik op deze knop klik, verschijnt de volgende foutmelding:
+
+> 403 — Action not allowed
+>
+> This action could not be completed.
+>
+> If this keeps happening, contact IT support.
+
+De aanvraag kan niet bewerkt worden.
+
+Hoewel de applicatie de actie correct weigert, is het verwarrend dat de gebruiker een knop te zien krijgt voor een functionaliteit waarvoor hij geen toegangsrechten heeft.
+
+#### Probleem 2 – Edit-knop zichtbaar op de detailpagina
+
+Ook op de detailpagina van een bestaande aanvraag is de Edit-knop zichtbaar voor een Viewer.
+
+Wanneer ik deze knop gebruik, verschijnt dezelfde HTTP 403-foutmelding.
+
+De toegangscontrole voor het bewerken van aanvragen wordt dus zowel vanuit het aanvragenoverzicht als vanuit de detailpagina toegepast.
+
+De gebruikersinterface houdt echter onvoldoende rekening met de rechten van de ingelogde gebruiker.
+
+#### Probleem 3 – Viewer kan nieuwe aanvragen aanmaken
+
+Tijdens een aanvullende test heb ik vastgesteld dat het mogelijk is om als Viewer een nieuwe aanvraag aan te maken.
+
+Wanneer ik vervolgens probeer om deze nieuw aangemaakte aanvraag te bewerken, verschijnt opnieuw dezelfde HTTP 403-foutmelding.
+
+Dit wijst op een inconsistentie in de toepassing van de gebruikersrechten.
+
+De Viewer kan een nieuwe aanvraag registreren, maar kan deze daarna niet aanpassen.
+
+Indien de Viewer uitsluitend leesrechten heeft, vormt het kunnen aanmaken van aanvragen een autorisatieprobleem.
+
+#### Probleem 4 – Onvoldoende specifieke foutmelding
+
+De weergegeven foutpagina is eenvoudig vormgegeven en bevat een begrijpelijke titel.
+
+De melding geeft echter niet expliciet aan dat de actie geweigerd wordt vanwege onvoldoende gebruikersrechten.
+
+Daarnaast wordt de gebruiker verwezen naar IT support, terwijl de weigering van de actie in dit geval het verwachte gedrag van de toegangscontrole is.
+
+Een specifiekere melding over de gebruikersrechten zou duidelijker zijn.
+
+#### Positieve vaststelling – Toegangscontrole bij bewerken
+
+De applicatie verhindert dat een Viewer via de geteste Edit-knoppen toegang krijgt tot het bewerken van aanvragen.
+
+Dit is een positief aspect van de bestaande toegangscontrole.
+
+Het probleem met de zichtbare Edit-knoppen betekent dus niet automatisch dat een Viewer bestaande aanvragen daadwerkelijk kan wijzigen.
+
+#### Overzicht van de testresultaten
+
+| Functionaliteit | Effectief resultaat | Beoordeling |
+|---|---|---|
+| Aanvragen bekijken | Toegestaan | Correct |
+| Edit-knop in aanvragenoverzicht | Zichtbaar | Onvoldoende |
+| Bewerken vanuit aanvragenoverzicht | HTTP 403 | Correct geweigerd |
+| Edit-knop op detailpagina | Zichtbaar | Onvoldoende |
+| Bewerken vanuit detailpagina | HTTP 403 | Correct geweigerd |
+| Nieuwe aanvraag aanmaken | Toegestaan | Mogelijk autorisatieprobleem |
+| Eigen aangemaakte aanvraag bewerken | HTTP 403 | Geweigerd |
+| Feedback bij onvoldoende rechten | Algemene foutmelding | Verbeterpunt |
+
+### 6.6 Bewijsstukken
+
+Voor deze klacht worden de volgende bewijsstukken verzameld:
+
+#### Aanvragenoverzicht als Viewer
+
+![Viewer requests](../screenshots/klachten/K004-01-viewer-requests.png)
+
+#### Zichtbare Edit-knop
+
+![Edit-knop](../screenshots/klachten/K004-02-viewer-edit-button.png)
+
+#### HTTP 403-foutmelding
+
+![HTTP 403](../screenshots/klachten/K004-03-http-403.png)
+
+#### Detailpagina als Viewer
+
+![Viewer detailpagina](../screenshots/klachten/K004-04-viewer-detail.png)
+
+#### Nieuwe aanvraag als Viewer
+
+![Nieuwe aanvraag](../screenshots/klachten/K004-05-viewer-new-request.png)
+
+#### Succesvol aangemaakte aanvraag
+
+![Aangemaakte aanvraag](../screenshots/klachten/K004-06-viewer-created-request.png)
+
+#### Bewerken van eigen aanvraag
+
+![Bewerken geweigerd](../screenshots/klachten/K004-07-viewer-edit-own-request.png)
+
+### 6.7 Reproduceerbaarheid
+
+De oorspronkelijke klacht werd bevestigd tijdens het lokaal testen van de applicatie met een Viewer-account.
+
+De HTTP 403-foutmelding werd vastgesteld in drie verschillende situaties:
+
+- Bij het bewerken vanuit het aanvragenoverzicht.
+- Bij het bewerken vanuit de detailpagina.
+- Bij het bewerken van een nieuw aangemaakte aanvraag.
+
+Hieruit blijkt dat het probleem met de zichtbare Edit-knop op meerdere plaatsen binnen de applicatie voorkomt.
+
+Daarnaast werd vastgesteld dat een Viewer een nieuwe aanvraag kan aanmaken.
+
+De toegangscontrole via rechtstreekse URL's en andere gebruikersaccounts werd tijdens dit onderzoek nog niet afzonderlijk getest.
+
+### 6.8 Impact op de organisatie
+
+De vastgestelde problemen kunnen verschillende gevolgen hebben voor NovaDesk:
+
+- Gebruikers zijn onzeker over hun toegangsrechten.
+- Medewerkers proberen acties uit te voeren waarvoor zij geen toestemming hebben.
+- IT support kan onnodige ondersteuningsvragen ontvangen.
+- Gebruikers kunnen mogelijk aanvragen registreren waarvoor zij niet bevoegd zijn.
+- Ongewenste aanvragen kunnen invloed hebben op de werkvoorraad en rapportering.
+- De betrouwbaarheid van het rollen- en rechtenmodel kan afnemen.
+- Het principe van minimale toegangsrechten wordt mogelijk onvoldoende toegepast.
+
+Een consistent rollen- en rechtenmodel is belangrijk voor de beveiliging, governance en betrouwbaarheid van de applicatie.
+
+### 6.9 Prioriteit
+
+**Voorgestelde prioriteit: Hoog**
+
+Het zichtbaar zijn van niet-toegestane functionaliteiten vormt voornamelijk een usabilityprobleem en heeft op zichzelf een gemiddelde prioriteit.
+
+Het kunnen aanmaken van aanvragen door een gebruiker met uitsluitend leesrechten is echter een mogelijk autorisatieprobleem met een grotere organisatorische impact.
+
+Om die reden krijgt de klacht als geheel een hoge voorgestelde prioriteit.
+
+De exacte ernst van het autorisatieprobleem hangt af van de formeel vastgelegde rechten van de Viewer-rol.
+
+### 6.10 Verbeteringsvoorstellen
+
+De volgende verbeteringen kunnen overwogen worden:
+
+- De Edit-knop verbergen voor gebruikers zonder bewerkingsrechten.
+- De gebruikersinterface aanpassen aan de rol van de ingelogde gebruiker.
+- De toegangscontrole voor het aanmaken van aanvragen onderzoeken.
+- De New Request-knop verbergen indien de Viewer geen aanvragen mag aanmaken.
+- De toegangsrechten ook aan de serverzijde afdwingen.
+- Een duidelijk overzicht opstellen van de toegestane acties per gebruikersrol.
+- Specifieke foutmeldingen tonen bij onvoldoende toegangsrechten.
+- Geweigerde acties registreren in de applicatielogs.
+- Automatische tests toevoegen voor de rechten van Admin, Agent en Viewer.
+- Het principe van minimale toegangsrechten consequent toepassen.
+
+### 6.11 Gekoppelde GitHub Issue
+
+**GitHub Issue:** [#4 – K-004 – Inconsistent viewer permissions and misleading edit buttons](https://github.com/veronikabiegel/novadesk-request-tracker/issues/4)
+
+### 6.12 Conclusie
+
+Tijdens mijn onderzoek heb ik de oorspronkelijke gebruikersklacht bevestigd.
+
+De Viewer krijgt zowel in het aanvragenoverzicht als op de detailpagina een Edit-knop te zien, hoewel de applicatie het bewerken van aanvragen correct weigert met een HTTP 403-foutmelding.
+
+De gebruikersinterface houdt hierdoor onvoldoende rekening met de rechten van de ingelogde gebruiker.
+
+Daarnaast heb ik vastgesteld dat een Viewer een nieuwe aanvraag kan aanmaken, maar deze vervolgens niet kan bewerken.
+
+Dit wijst op een mogelijke inconsistentie in de toepassing van de gebruikersrechten.
+
+De belangrijkste verbeterpunten zijn het consistent toepassen van het rollen- en rechtenmodel, het aanpassen van de gebruikersinterface aan de gebruikersrol en het voorzien van duidelijkere foutmeldingen.
+
+Verder technisch onderzoek is nodig om de exacte implementatie van de toegangscontrole te beoordelen.
+
+## 7. K-011 – Healthcheck zegt "ok", maar app werkt niet volledig
+
+### 7.1 Oorspronkelijke klacht
+
+IT Support stelt vast dat de healthcheck van de NovaDesk Request Tracker aangeeft dat de applicatie correct werkt, terwijl gebruikers toch technische problemen ervaren.
+
+Het is voor IT Support onvoldoende duidelijk welke onderdelen van de applicatie door de healthcheck gecontroleerd worden.
+
+Hierdoor bestaat er onzekerheid over de betrouwbaarheid van de beschikbare monitoringinformatie.
+
+### 7.2 Type melding
+
+- **Primaire classificatie:** logging en monitoring.
+- **Secundaire classificatie:** technische beperking.
+- **Betrokken functionaliteit:** healthcheck, applicatielogs, metrics en technische monitoring.
+- **Betrokken afdeling:** IT Support.
+
+### 7.3 Onderzochte stappen
+
+Tijdens mijn onderzoek heb ik de volgende stappen uitgevoerd:
+
+1. De NovaDesk Request Tracker lokaal opgestart.
+2. De `/health`-endpoint geopend in de browser.
+3. De weergegeven JSON-response gecontroleerd.
+4. Ingelogd met een Admin-account.
+5. Een nieuwe aanvraag proberen aan te maken met een onvolledig ingevuld formulier.
+6. De HTTP 500-foutmelding vastgesteld.
+7. De `/health`-endpoint opnieuw geopend.
+8. De status van de healthcheck na de applicatiefout gecontroleerd.
+9. De `/metrics`-endpoint geopend.
+10. De beschikbare monitoringmetrics onderzocht.
+11. Gecontroleerd welke informatie aanwezig is in de request metrics.
+12. De applicatielogs in de Flask-terminal onderzocht.
+13. De HTTP-statuscodes, foutmeldingen en tijdstippen met elkaar vergeleken.
+
+### 7.4 Verwacht gedrag
+
+Ik verwacht dat IT Support voldoende technische informatie krijgt om de beschikbaarheid en betrouwbaarheid van de applicatie te beoordelen.
+
+Een eenvoudige healthcheck moet minstens aangeven of de applicatie bereikbaar is.
+
+Voor een uitgebreidere monitoringoplossing verwacht ik daarnaast:
+
+- Controle van essentiële technische afhankelijkheden, zoals de database.
+- Inzicht in succesvolle en mislukte HTTP-verzoeken.
+- Registratie van technische applicatiefouten.
+- Inzicht in de responstijden van de applicatie.
+- Duidelijke documentatie over wat de healthcheck wel en niet controleert.
+- Mogelijkheid om technische problemen tijdig te detecteren.
+- Waarschuwingen wanneer belangrijke onderdelen van de applicatie niet beschikbaar zijn.
+
+Een succesvolle healthcheck mag niet verkeerd geïnterpreteerd worden als een garantie dat alle bedrijfsfunctionaliteiten correct werken.
+
+### 7.5 Effectief gedrag
+
+Tijdens mijn onderzoek heb ik verschillende beperkingen en positieve aspecten vastgesteld.
+
+#### Probleem 1 – Beperkte informatie in de healthcheck
+
+Bij het openen van de volgende URL:
+
+`http://127.0.0.1:5001/health`
+
+krijg ik onderstaande JSON-response:
+
+```json
+{
+  "app": "NovaDesk Request Tracker",
+  "status": "ok"
+}
+```
+
+De healthcheck is bereikbaar en geeft aan dat de applicatie actief is.
+
+De response bevat echter geen aanvullende informatie over de toestand van de database, afzonderlijke applicatiefunctionaliteiten of recent opgetreden fouten.
+
+Op basis van deze response alleen kan IT Support niet beoordelen of alle onderdelen van de applicatie correct functioneren.
+
+#### Probleem 2 – Healthcheck blijft succesvol antwoorden na een applicatiefout
+
+Om de werking van de healthcheck verder te onderzoeken, heb ik geprobeerd een nieuwe aanvraag aan te maken met een onvolledig ingevuld formulier.
+
+Hierbij verscheen een HTTP 500-foutmelding.
+
+De applicatie kon de aanvraag niet succesvol verwerken.
+
+Na deze fout heb ik de healthcheck opnieuw geopend.
+
+De healthcheck gaf opnieuw de volgende status terug:
+
+```json
+{
+  "app": "NovaDesk Request Tracker",
+  "status": "ok"
+}
+```
+
+Hieruit blijkt dat de healthcheck succesvol blijft antwoorden nadat een fout binnen een andere applicatiefunctionaliteit is opgetreden.
+
+De healthcheck is bruikbaar als eenvoudige bereikbaarheidscontrole, maar biedt geen garantie dat alle bedrijfsfunctionaliteiten correct werken.
+
+#### Probleem 3 – Beperkte informatie in de monitoringmetrics
+
+Tijdens mijn onderzoek heb ik ook de volgende endpoint geopend:
+
+`http://127.0.0.1:5001/metrics`
+
+De applicatie beschikt over een Prometheus-compatibele metric genaamd `novadesk_requests_total`.
+
+Deze metric registreert het aantal HTTP-verzoeken op basis van de HTTP-methode en het opgevraagde URL-pad.
+
+Een selectie van de waargenomen resultaten:
+
+```text
+# HELP novadesk_requests_total Total HTTP requests observed by the simple metrics endpoint
+# TYPE novadesk_requests_total counter
+
+novadesk_requests_total{method="GET",path="/dashboard"} 6.0
+novadesk_requests_total{method="GET",path="/requests"} 6.0
+novadesk_requests_total{method="GET",path="/health"} 4.0
+novadesk_requests_total{method="POST",path="/requests/new"} 2.0
+novadesk_requests_total{method="GET",path="/requests/27/edit"} 4.0
+novadesk_requests_total{method="GET",path="/metrics"} 2.0
+```
+
+De metric registreert verschillende HTTP-verzoeken, maar bevat geen informatie over de HTTP-statuscode van deze verzoeken.
+
+Hierdoor kan IT Support op basis van deze metric niet bepalen of een verzoek succesvol verwerkt werd of resulteerde in een HTTP 403- of HTTP 500-foutmelding.
+
+Ook responstijden en databasebeschikbaarheid zijn niet zichtbaar in de onderzochte request metric.
+
+| Monitoringinformatie | Aanwezig in onderzochte request metric |
+|---|---|
+| Aantal HTTP-verzoeken | Ja |
+| HTTP-methode | Ja |
+| URL-pad | Ja |
+| HTTP-statuscode | Nee |
+| Aantal mislukte verzoeken | Nee |
+| Foutpercentage | Nee |
+| Responstijd | Nee |
+| Databasebeschikbaarheid | Nee |
+
+De bestaande metrics bieden inzicht in het gebruik van de applicatie, maar slechts beperkt inzicht in de betrouwbaarheid ervan.
+
+#### Probleem 4 – Verschil tussen healthcheck, metrics en applicatielogs
+
+Tijdens mijn onderzoek heb ik de applicatielogs in de Flask-terminal van Visual Studio Code gecontroleerd.
+
+Op 14 december 2026 heb ik bewust een onvolledig aanvraagformulier ingediend.
+
+De volgende foutmeldingen werden geregistreerd:
+
+```text
+ERROR app Failed to create request: invalid category=
+ERROR app Exception on /requests/new [POST]
+ValueError: invalid category
+```
+
+Uit de Python traceback blijkt dat de fout ontstaat in de functie `create_support_request` in het bestand `app/services.py`, op regel 65.
+
+De applicatie registreerde vervolgens een HTTP 500-statuscode:
+
+```text
+[14/Dec/2026 15:44:49] "POST /requests/new HTTP/1.1" 500 -
+```
+
+Na deze fout heb ik de healthcheck opnieuw gecontroleerd.
+
+De volgende logregels werden geregistreerd:
+
+```text
+[14/Dec/2026 15:46:12] "GET /health HTTP/1.1" 200 -
+[14/Dec/2026 15:46:14] "GET /health HTTP/1.1" 200 -
+```
+
+Later werd opnieuw een onvolledig aanvraagformulier ingediend, waarbij dezelfde fout optrad:
+
+```text
+[14/Dec/2026 15:55:37] "POST /requests/new HTTP/1.1" 500 -
+```
+
+De applicatielogs registreren de technische fout correct, terwijl de healthcheck succesvol blijft antwoorden.
+
+De onderzochte request metric maakt bovendien geen onderscheid tussen succesvolle en mislukte HTTP-verzoeken.
+
+Hierdoor moet IT Support verschillende informatiebronnen raadplegen om een vollediger beeld te krijgen van de werking van de applicatie.
+
+#### Positieve vaststelling 1 – Werkende healthcheck
+
+De applicatie beschikt reeds over een bereikbare healthcheck die een JSON-response teruggeeft.
+
+Deze functionaliteit vormt een bruikbaar uitgangspunt voor eenvoudige beschikbaarheidsmonitoring.
+
+#### Positieve vaststelling 2 – Werkende metrics
+
+De applicatie beschikt over een Prometheus-compatibele monitoringendpoint.
+
+Hierdoor is er reeds een technische basis aanwezig voor het verzamelen en opvolgen van applicatiemetrics.
+
+#### Positieve vaststelling 3 – Informatieve applicatielogs
+
+De applicatielogs bevatten verschillende soorten nuttige technische informatie:
+
+- Datum en tijdstip.
+- IP-adres.
+- HTTP-methode.
+- URL-pad.
+- HTTP-statuscode.
+- Informatieve meldingen (`INFO`).
+- Waarschuwingen (`WARNING`).
+- Technische foutmeldingen (`ERROR`).
+- Gebruikersidentificatie bij bepaalde acties.
+- Python tracebacks.
+
+De bestaande logging biedt IT Support voldoende informatie om de onderzochte HTTP 500-fout technisch te analyseren.
+
+#### Overzicht van de testresultaten
+
+| Onderzochte functionaliteit | Effectief resultaat | Beoordeling |
+|---|---|---|
+| Healthcheck openen | HTTP 200 en status `ok` | Werkt |
+| Onvolledig aanvraagformulier indienen | HTTP 500 | Applicatiefout |
+| Healthcheck na applicatiefout | HTTP 200 en status `ok` | Beperkte monitoring |
+| Metrics openen | Monitoringgegevens beschikbaar | Werkt |
+| HTTP-verzoeken registreren | Methode, pad en aantal zichtbaar | Werkt |
+| HTTP-statuscodes in request metric | Niet aanwezig | Verbeterpunt |
+| Responstijden in request metric | Niet aanwezig | Verbeterpunt |
+| Applicatielogs raadplegen | Technische informatie beschikbaar | Werkt |
+| HTTP 500-fouten registreren | Foutmelding en traceback aanwezig | Werkt |
+| Databasebeschikbaarheid controleren | Niet afzonderlijk getest | Verder onderzoek nodig |
+| Broncode van de healthcheck controleren | Niet bevestigd | Verder onderzoek nodig |
+| Healthcheck bij gestopte server | Niet getest | Verder onderzoek mogelijk |
+
+### 7.6 Bewijsstukken
+
+Voor deze klacht worden de volgende bewijsstukken gebruikt.
+
+#### Normale werking van de healthcheck
+
+![Healthcheck](../screenshots/klachten/K011-01-healthcheck.png)
+
+De healthcheck geeft een JSON-response terug met de status `ok`.
+
+#### HTTP 500-fout binnen de applicatie
+
+![Applicatiefout](../screenshots/klachten/K011-02-application-error.png)
+
+Bij het indienen van een onvolledig aanvraagformulier verschijnt een technische foutmelding.
+
+#### Healthcheck na de applicatiefout
+
+![Healthcheck na applicatiefout](../screenshots/klachten/K011-03-health-after-error.png)
+
+De healthcheck blijft succesvol antwoorden nadat een applicatiefout is opgetreden.
+
+#### Monitoringmetrics
+
+![Prometheus-metrics](../screenshots/klachten/K011-05-metrics.png)
+
+De metrics tonen het aantal HTTP-verzoeken per HTTP-methode en URL-pad.
+
+#### Applicatielogs
+
+![Applicatielogs](../screenshots/klachten/K011-06-terminal-logs.png)
+
+De applicatielogs bevatten de HTTP 500-fout, de technische oorzaak en de daaropvolgende succesvolle HTTP-verzoeken naar de healthcheck.
+
+### 7.7 Reproduceerbaarheid
+
+De oorspronkelijke klacht werd ondersteund door de uitgevoerde tests in de lokale ontwikkelomgeving.
+
+De HTTP 500-fout bij het indienen van een onvolledig aanvraagformulier kon meerdere keren gereproduceerd worden.
+
+Na de eerste geregistreerde HTTP 500-fout werd de healthcheck tweemaal succesvol opgevraagd.
+
+De combinatie van een applicatiefout en een succesvolle healthcheck werd daarmee vastgesteld.
+
+De beperkte informatie in de request metric werd eveneens vastgesteld tijdens het onderzoek van de `/metrics`-endpoint.
+
+Een volledige serveruitval of database-uitval werd niet afzonderlijk gesimuleerd.
+
+Ook de broncode van de healthcheck werd tijdens dit onderzoek nog niet afzonderlijk bevestigd.
+
+Hierdoor kan ik geen definitieve uitspraak doen over alle mogelijke storingsscenario's.
+
+### 7.8 Impact op de organisatie
+
+De vastgestelde beperkingen kunnen verschillende gevolgen hebben voor NovaDesk:
+
+- IT Support kan een onvolledig beeld krijgen van de technische toestand van de applicatie.
+- Een succesvolle healthcheck kan verkeerd geïnterpreteerd worden als een volledig correct werkende applicatie.
+- Technische problemen worden mogelijk pas ontdekt nadat gebruikers een klacht indienen.
+- IT Support moet verschillende informatiebronnen raadplegen om fouten te onderzoeken.
+- Het bepalen van foutpercentages is niet mogelijk op basis van de onderzochte request metric alleen.
+- Problemen met responstijden zijn moeilijker systematisch op te volgen.
+- Het ontbreken van voldoende monitoringinformatie kan de tijd voor incidentanalyse verhogen.
+- Technische problemen kunnen de productiviteit van medewerkers beïnvloeden.
+- De betrouwbaarheid van de operationele rapportering kan afnemen.
+
+Een betrouwbare monitoringoplossing is belangrijk voor de continuïteit van de dienstverlening en het tijdig detecteren van technische problemen.
+
+### 7.9 Prioriteit
+
+**Voorgestelde prioriteit: Gemiddeld (Medium)**
+
+De applicatie beschikt reeds over een werkende healthcheck, monitoringmetrics en informatieve applicatielogs.
+
+De vastgestelde beperking verhindert niet rechtstreeks dat gebruikers de applicatie gebruiken.
+
+De beschikbare monitoringinformatie is echter onvoldoende om zelfstandig een volledig beeld te krijgen van de technische betrouwbaarheid van de applicatie.
+
+Hierdoor kunnen technische problemen mogelijk minder snel gedetecteerd en onderzocht worden.
+
+Om die reden krijgt deze klacht een gemiddelde prioriteit.
+
+De prioriteit kan verhoogd worden wanneer blijkt dat kritieke storingen in een productieomgeving niet tijdig gedetecteerd worden.
+
+### 7.10 Verbeteringsvoorstellen
+
+De volgende verbeteringen kunnen overwogen worden.
+
+#### Healthcheck
+
+- Documenteren welke technische onderdelen door de healthcheck gecontroleerd worden.
+- Onderzoeken of de databaseverbinding gecontroleerd wordt.
+- Indien nodig een aanvullende controle van de databasebeschikbaarheid implementeren.
+- Een onderscheid maken tussen liveness en readiness.
+- Een geschikte HTTP-statuscode teruggeven wanneer essentiële afhankelijkheden niet beschikbaar zijn.
+
+#### Metrics
+
+- HTTP-statuscodes toevoegen aan de request metrics.
+- Het aantal mislukte HTTP-verzoeken registreren.
+- Foutpercentages opvolgen.
+- Responstijden meten.
+- URL-paden groeperen per route in plaats van per individueel aanvraagnummer.
+- De metrics integreren met een monitoringdashboard, bijvoorbeeld Prometheus en Grafana.
+
+#### Logging
+
+- Een consistente structuur voor applicatielogs gebruiken.
+- Logniveaus consequent toepassen.
+- Technische fouten centraal verzamelen.
+- Loggegevens correleren met HTTP-verzoeken.
+- Vermijden dat onnodige gevoelige informatie in logs terechtkomt.
+- Een duidelijke procedure voorzien voor het raadplegen van applicatielogs.
+
+#### Alerting
+
+- Een waarschuwing voorzien wanneer de healthcheck gedurende een bepaalde periode onbereikbaar is.
+- Een waarschuwing voorzien wanneer het aantal HTTP 500-fouten boven een bepaalde drempelwaarde stijgt.
+- Waarschuwingen voorzien bij langdurige problemen met essentiële technische afhankelijkheden.
+- IT Support informeren wanneer een technisch probleem verdere opvolging vereist.
+
+Een mogelijke alertregel is het versturen van een waarschuwing wanneer de healthcheck gedurende één minuut onbereikbaar blijft.
+
+Deze verbeteringen zijn voorstellen en werden tijdens dit klachtenonderzoek niet geïmplementeerd.
+
+### 7.11 Gekoppelde GitHub Issue
+
+**GitHub Issue:** [#5 – K-011 – Healthcheck and monitoring provide insufficient insight into application failures](https://github.com/veronikabiegel/novadesk-request-tracker/issues/5)
+
+### 7.12 Conclusie
+
+Tijdens mijn onderzoek heb ik vastgesteld dat de NovaDesk Request Tracker beschikt over een werkende healthcheck, Prometheus-compatibele metrics en informatieve applicatielogs.
+
+De oorspronkelijke gebruikersklacht wordt ondersteund door de uitgevoerde tests.
+
+De healthcheck blijft de status `ok` teruggeven nadat een HTTP 500-fout binnen de applicatie is opgetreden.
+
+Daarnaast registreert de onderzochte request metric het aantal HTTP-verzoeken, maar bevat deze geen informatie over de HTTP-statuscodes of responstijden.
+
+De applicatielogs bieden meer gedetailleerde informatie en maken het mogelijk om de technische oorzaak van de onderzochte fout te achterhalen.
+
+De bestaande monitoring biedt dus een bruikbare technische basis, maar geeft onvoldoende inzicht in de correcte werking van alle applicatiefunctionaliteiten.
+
+De belangrijkste verbeterpunten zijn het verduidelijken van de functie van de healthcheck, het uitbreiden van de monitoringmetrics en het voorzien van geschikte alerting.
+
+Verder onderzoek naar de broncode en het gedrag bij volledige server- of database-uitval is aanbevolen.
+
+Door deze verbeteringen kan IT Support technische problemen sneller detecteren, analyseren en opvolgen.
+
+8. Overzicht van onderzoeksresultaten
+
+## 8. Overzicht van onderzoeksresultaten
+
+Onderstaande tabel geeft een samenvatting van de vijf onderzochte gebruikersklachten, hun classificatie, prioriteit en gekoppelde GitHub Issue.
+
+| Klacht | Onderwerp | Type melding | Prioriteit | Onderzoeksresultaat | GitHub Issue |
+|---|---|---|---|---|---|
+| K-003 | Zoekfunctie | Functionele bug | Hoog | Bevestigd | [#1](https://github.com/veronikabiegel/novadesk-request-tracker/issues/1) |
+| K-006 | Statuswijziging | Functionele bug | Hoog | Bevestigd | [#2](https://github.com/veronikabiegel/novadesk-request-tracker/issues/2) |
+| K-002 | Bevestigingsmelding | Usability | Gemiddeld | Bevestigd | [#3](https://github.com/veronikabiegel/novadesk-request-tracker/issues/3) |
+| K-004 | Viewerrechten | Rechten en governance | Hoog | Bevestigd | [#4](https://github.com/veronikabiegel/novadesk-request-tracker/issues/4) |
+| K-011 | Healthcheck | Logging en monitoring | Gemiddeld | Ondersteund door tests | [#5](https://github.com/veronikabiegel/novadesk-request-tracker/issues/5) |
+
+Alle vijf gebruikersklachten werden onderzocht, gedocumenteerd en geregistreerd als afzonderlijke GitHub Issues.
+
+De vastgestelde problemen werden nog niet opgelost. De GitHub Issues dienen voor verdere technische opvolging en projectmanagement.
