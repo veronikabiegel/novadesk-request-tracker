@@ -521,6 +521,40 @@ Deze verbeteringen worden beschouwd als mogelijke toekomstige uitbreidingen en z
 
 ### Definitieve pipelineverificatie
 
+Op 28 december 2026 werd de CI/CD-pipeline opnieuw
+uitgevoerd na het corrigeren van bestandsnamen en
+screenshotpaden.
+
+| Controle | Resultaat |
+|---|---|
+| Workflow | NovaDesk CI/CD |
+| Pipeline-run | #7 |
+| Commit | d697bf9 |
+| Branch | main |
+| Python tests | Succesvol |
+| Docker image build | Succesvol |
+| GHCR-publicatie | Succesvol |
+| Totale uitvoeringsduur | 2 minuten en 32 seconden |
+| Eindstatus | Success |
+
+[Bekijk succesvolle pipeline-run #7](https://github.com/veronikabiegel/novadesk-request-tracker/actions/runs/52300497296)
+
+Na deze succesvolle uitvoering werden verdere
+documentatieverbeteringen doorgevoerd.
+
+Ook pipeline-runs #8 en #9 werden succesvol afgerond.
+
+- [Pipeline-run #8](https://github.com/veronikabiegel/novadesk-request-tracker/actions/runs/52303073440)
+- [Pipeline-run #9](https://github.com/veronikabiegel/novadesk-request-tracker/actions/runs/52303661950)
+
+GitHub Actions rapporteerde waarschuwingen over
+verouderde Node.js-versies binnen gebruikte Actions.
+
+Deze waarschuwingen verhinderden de succesvolle
+uitvoering van de pipeline niet. Het actualiseren
+van de betrokken Actions-versies vormt een mogelijk
+toekomstig onderhoudspunt.
+
 ### Overzicht van testresultaten
 
 Tijdens het project werden automatische tests,
