@@ -77,7 +77,7 @@ python -m pytest -v
 6.1 Testresultaten
 Controle	Resultaat
 Lokale uitvoering van pytest	Succesvol
-Aantal geslaagde tests	8
+Aantal geslaagde tests	15
 Automatische uitvoering via GitHub Actions	Succesvol
 De bestaande tests vormen een basiscontrole voor de applicatie.
 
