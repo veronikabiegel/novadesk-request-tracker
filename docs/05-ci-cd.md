@@ -519,8 +519,6 @@ Deze verbeteringen worden beschouwd als mogelijke toekomstige uitbreidingen en z
 
 ## Pipeline-resultaten
 
-Bestaande tekst over eerdere pipeline-runs...
-
 ### Definitieve pipelineverificatie
 
 ### Overzicht van testresultaten
