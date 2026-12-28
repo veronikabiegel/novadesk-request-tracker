@@ -134,7 +134,7 @@ GitHub Actions-overzicht
 Onderdeel	Resultaat
 Installatie van Python-dependencies	Succesvol
 Automatische pytest-uitvoering	Succesvol
-Geslaagde Python-tests	8
+Geslaagde Python-tests	15
 Automatische Docker build	Succesvol
 Uitgebreide pipeline met GHCR-publicatie	Succesvol
 8.3 Bewijsstukken
