@@ -366,7 +366,7 @@ Het probleem werd praktisch opgelost door de authenticatiemethode aan te passen.
 18. Security en governance
 Bij de CI/CD-implementatie werd rekening gehouden met beveiliging en toegangsbeheer.
 Maatregel	Doel
-Private GitHub-repository	Beperken van toegang tot de broncode
+Openbare GitHub-repository: de broncode en projectdocumentatie zijn toegankelijk voor de lector. Gevoelige configuratiegegevens en persoonlijke toegangstokens worden niet gepubliceerd.	Beperken van toegang tot de broncode
 Private GHCR-package	Beperken van toegang tot Docker-images
 GITHUB_TOKEN	Automatische authenticatie zonder hardcoded persoonlijk token
 Jobgebonden package-rechten	Beperken van workflowrechten
