@@ -382,21 +382,114 @@ Wanneer een token niet langer nodig is, kan het worden ingetrokken via de GitHub
 
 Voor de lector moet afzonderlijk worden gecontroleerd of de noodzakelijke toegang tot de private repository, het Project Board en de package beschikbaar is.
 19. Overzicht van bewijsstukken
+
 Alle CI/CD-screenshots bevinden zich in:
 screenshots/ci-cd/
-Bestand	Beschrijving
-01-local-pytest.png	Lokale automatische tests
-02-workflow-config.png	GitHub Actions-configuratie
-03-actions-overview.png	Overzicht van workflowuitvoeringen
-04-successful-pipeline.png	Succesvolle CI-pipeline
-05-test-results.png	Automatische Python-testresultaten
-06-docker-build.png	Automatische Docker build
-07-ghcr-publish.png	Publicatie naar GitHub Container Registry
-08-github-packages.png	Gepubliceerde GitHub Package
-09-image-pull.png	Succesvolle download van de gepubliceerde image
-10-published-image-running.png	Werkende applicatie vanuit de GHCR-image
-13-ghcr-runtime-verification.png	Aanvullende runtimeverificatie
-In totaal werden tien geplande bewijsstukken en één aanvullend bewijsstuk verzameld.
+## Bewijsstukken CI/CD en GitHub Container Registry
+
+Onderstaande screenshots documenteren de verschillende
+fasen van de CI/CD-implementatie, automatische tests,
+Docker-build, imagepublicatie en functionele verificatie.
+
+### 1. Lokale automatische tests
+
+Bewijs van de uitvoering van pytest in de lokale
+ontwikkelomgeving.
+
+![Lokale pytest-tests](../screenshots/ci-cd/01-local-pytest.png)
+
+### 2. GitHub Actions workflowconfiguratie
+
+Configuratie van de automatische CI/CD-workflow,
+inclusief tests, Docker-build en imagepublicatie.
+
+![Workflowconfiguratie](../screenshots/ci-cd/02-workflow-config.png)
+
+![Aanvullende workflowconfiguratie](../screenshots/ci-cd/02.2-workflow-config.png)
+
+### 3. GitHub Actions-overzicht
+
+Overzicht van de uitgevoerde CI/CD-pipelines.
+
+![GitHub Actions-overzicht](../screenshots/ci-cd/03-actions-overview.png)
+
+### 4. Succesvolle pipeline
+
+Bewijs van een succesvol uitgevoerde CI/CD-pipeline.
+
+![Succesvolle CI/CD-pipeline](../screenshots/ci-cd/04-successful-pipeline.png)
+
+### 5. Automatische testresultaten
+
+Bewijs dat de automatische pytest-tests werden
+uitgevoerd binnen GitHub Actions.
+
+![Automatische testresultaten](../screenshots/ci-cd/05-test-results.png)
+
+### 6. Automatische Docker image build
+
+Bewijs van de automatische Docker-build binnen
+de CI/CD-pipeline.
+
+![Docker image build](../screenshots/ci-cd/06-docker-build.png)
+
+### 7. Publicatie naar GitHub Container Registry
+
+Bewijs van de publicatie van de Docker-image
+naar GitHub Container Registry.
+
+![GHCR-publicatie](../screenshots/ci-cd/07-ghcr-publish.png)
+
+### 8. GitHub Packages
+
+Overzicht van de gepubliceerde container-image
+binnen GitHub Packages.
+
+![GitHub Packages](../screenshots/ci-cd/08-github-packages.png)
+
+### 9. Docker image downloaden
+
+Bewijs dat de gepubliceerde container-image
+succesvol werd opgehaald uit GitHub Container
+Registry na authenticatie met een classic
+personal access token.
+
+![Docker image pull](../screenshots/ci-cd/09-image-pull.png)
+
+### 10. Gepubliceerde container-image uitvoeren
+
+Bewijs dat de gepubliceerde image lokaal
+werd uitgevoerd in een afzonderlijke
+testcontainer.
+
+![Uitgevoerde GHCR-image](../screenshots/ci-cd/10-published-image-running.png)
+
+### 11. Runtimeverificatie
+
+Aanvullend bewijs van de verificatie van de
+gepubliceerde container-image en de werking
+van de applicatie.
+
+![GHCR-runtimeverificatie](../screenshots/ci-cd/13-ghcr-runtime-verification.png)
+
+### Overzicht van relevante links
+
+- [GitHub Actions workflow](../.github/workflows/ci-cd.yml)
+- [GitHub Actions-overzicht](https://github.com/veronikabiegel/novadesk-request-tracker/actions)
+- [Succesvolle GHCR-pipeline](https://github.com/veronikabiegel/novadesk-request-tracker/actions/runs/51347339517)
+- [Definitieve pipelineverificatie – run #7](https://github.com/veronikabiegel/novadesk-request-tracker/actions/runs/52300497296)
+- [GitHub Container Registry package](https://github.com/veronikabiegel/novadesk-request-tracker/pkgs/container/novadesk-request-tracker)
+- [Issue #8 – CI/CD, logging and monitoring](https://github.com/veronikabiegel/novadesk-request-tracker/issues/8)
+- [GitHub Project Board](https://github.com/users/veronikabiegel/projects/2)
+
+### Container-image
+
+De gepubliceerde container-image is beschikbaar via:
+
+`ghcr.io/veronikabiegel/novadesk-request-tracker:latest`
+
+Toegang tot een private container-image vereist
+de juiste authenticatie en toegangsrechten.
 20. Projectmanagement
 De CI/CD-implementatie werd opgevolgd via GitHub Issues en het GitHub Project Board.
 Onderdeel	Referentie
