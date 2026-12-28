@@ -549,8 +549,6 @@ vormen afzonderlijke bewijsstukken.
 
 ## Bewijsstukken
 
-Bestaande screenshots...
-
 22. Conclusie
 Voor NovaDesk Request Tracker werd een werkende CI/CD-pipeline opgezet met GitHub Actions, pytest, Docker en GitHub Container Registry.
 
