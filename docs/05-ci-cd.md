@@ -380,7 +380,18 @@ Persoonlijke toegangstokens mogen nooit worden toegevoegd aan de repository.
 
 Wanneer een token niet langer nodig is, kan het worden ingetrokken via de GitHub-accountinstellingen.
 
-Voor de lector moet afzonderlijk worden gecontroleerd of de noodzakelijke toegang tot de private repository, het Project Board en de package beschikbaar is.
+De GitHub-repository werd openbaar gemaakt om de
+broncode, documentatie, issues en CI/CD-resultaten
+toegankelijk te maken voor de lector.
+
+Tijdens het GHCR-onderzoek bleef de container-package
+private. Toegang tot deze package wordt afzonderlijk
+beheerd.
+
+Voor de eindindiening moet worden gecontroleerd of
+de lector toegang heeft tot het GitHub Project Board
+en de gepubliceerde container-image.
+
 19. Overzicht van bewijsstukken
 
 Alle CI/CD-screenshots bevinden zich in:
