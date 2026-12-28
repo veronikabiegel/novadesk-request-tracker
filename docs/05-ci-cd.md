@@ -577,7 +577,7 @@ uitgevoerd.
 | Automatische pytest-tests | 15 geslaagd |
 | pytest-waarschuwingen | 7 |
 | Handmatige GHCR-controles | 8/8 geslaagd |
-| Succesvolle CI/CD-pipelines bij eindcontrole | 7 |
+| Succesvolle CI/CD-pipelines bij eindcontrole |Minstens 16 |
 
 De automatische tests controleren de applicatie
 via pytest.
