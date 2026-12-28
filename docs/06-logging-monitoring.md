@@ -291,131 +291,110 @@ Technische logging en auditlogging vullen elkaar aan bij incidentonderzoek en op
 Tijdens het broncodeonderzoek werden geen wijzigingen aangebracht aan de applicatiecode of het databaseschema. De praktische tests konden wel gewone testgegevens en auditregistraties aanmaken.
 3.9 Docker-loggingconfiguratie
 3.9.1 Gunicorn
-De onderzochte Dockerfile start de Flask-applicatie via Gunicorn. De configuratie gebruikt één worker, vier threads en een timeout van 60 seconden. Met --access-logfile - wordt de accesslog naar standaarduitvoer gestuurd en met --error-logfile - de errorlog naar standaardfoutuitvoer. Docker kan daardoor beide logstromen verzamelen.
+De onderzochte Dockerfile start Flask via Gunicorn met één worker, vier threads en een timeout van 60 seconden. Met --access-logfile - en --error-logfile - worden de accesslogs en errorlogs naar standaarduitvoer en standaardfoutuitvoer gestuurd. Docker kan beide logstromen verzamelen.
 
 3.9.2 Docker logging driver
 De volgende commando's werden uitgevoerd:
 docker inspect novadesk-app --format '{{.HostConfig.LogConfig.Type}}'
 docker inspect novadesk-app --format '{{json .HostConfig.LogConfig}}'
 docker info --format '{{.LoggingDriver}}'
-De effectieve terminaloutput was:
+Effectieve terminaloutput:
 local
 {"Type":"local","Config":{}}
 local
-Zowel de container als de Docker-engine gebruiken de loggingdriver local. Voor deze container zijn geen afzonderlijke loggingopties zichtbaar in de inspectie-output. In het onderzochte Compose-bestand werd geen afzonderlijke loggingsectie ingesteld. De lokale driver ondersteunt logrotatie, maar de exacte effectieve bewaartermijn en rotatielimieten werden tijdens dit onderzoek niet gemeten.
+Zowel de container als de Docker-engine gebruiken de driver local. Er waren geen afzonderlijke loggingopties zichtbaar in de inspectie-output. In het onderzochte Compose-bestand werd geen afzonderlijke loggingsectie ingesteld. De driver ondersteunt logrotatie, maar de exacte effectieve bewaartermijn en rotatielimieten werden niet gemeten. De logs vormen geen afzonderlijk centraal logarchief.
 
-De logs zijn beschikbaar via docker logs novadesk-app en docker compose logs app. Zij vormen geen afzonderlijk centraal logarchief. Voor langdurige incidentopvolging kan centraal logbeheer een nuttige uitbreiding zijn.
 3.10 Logging met timestamps
-Dezelfde containerlogs werden met en zonder Docker-timestamps geraadpleegd:
 docker compose logs --timestamps --tail=20 app
 docker compose logs --tail=20 app
-Een effectieve logregel van 23 december 2026 met Docker-timestamp:
+Een effectieve logregel van 23 december 2026:
 novadesk-app | 2026-12-23T15:03:21.447157379Z 127.0.0.1 - - [23/Dec/2026:15:03:21 +0000] "GET /health HTTP/1.1" 200 49 "-" "Python-urllib/3.12"
-Zonder de optie --timestamps bleef het Gunicorn-tijdstip aanwezig, maar ontbrak de extra Docker-timestamp.
+Zonder --timestamps bleef het Gunicorn-tijdstip aanwezig, maar ontbrak de extra Docker-timestamp. De herhaalde HTTP 200-responses op /health om ongeveer 30 seconden zijn consistent met de periodieke containerhealthcheck. Daarnaast werd een HTTP 304-response voor een CSS-bestand gevonden; dit is op zichzelf geen applicatiefout.
 
-In de onderzochte terminaloutput verschenen herhaalde HTTP 200-responses op /health, ongeveer om de 30 seconden. Dit is consistent met de periodieke containerhealthcheck. Daarnaast werd een HTTP 304-response voor een CSS-bestand aangetroffen; dit is op zichzelf geen applicatiefout.
-
-De aanduidingen Z en +0000 verwijzen naar UTC. In december is de Belgische lokale tijd één uur later. Dit biedt ook een mogelijke verklaring voor het verschil van één uur dat eerder werd gezien bij de auditregistraties van K-006. De logregels tonen niet dat er gegevens verloren gingen. Bij incidentonderzoek moeten de tijdzone en het gebruikte logtype altijd worden gecontroleerd.
+De aanduidingen Z en +0000 verwijzen naar UTC. In december is de Belgische lokale tijd één uur later. Dit biedt ook een mogelijke verklaring voor het verschil van één uur bij K-006. De logregels bewijzen niet dat gegevens verloren gingen. Controleer bij incidentonderzoek de tijdzone en het gebruikte logtype.
 3.11 Privacy en beveiliging
-De applicatielogs kunnen demo-e-mailadressen, aanvraag-ID's, IP-adressen, browserinformatie, HTTP-paden, statuscodes en technische exceptions bevatten. In de getoonde uitvoer van de laatste twintig Docker-logs waren geen wachtwoorden, tokens of geheime configuratiewaarden zichtbaar.
-
-Voor het verzamelen en delen van de bewijsstukken werd een privacycontrole uitgevoerd. Dit is geen volledige beveiligingsaudit en bewijst niet dat alle mogelijke logberichten vrij zijn van gevoelige gegevens. De voorgestelde organisatorische maatregelen staan in het hoofdstuk over governance.
+De applicatielogs kunnen demo-e-mailadressen, aanvraag-ID's, IP-adressen, browserinformatie, HTTP-paden, statuscodes en technische exceptions bevatten. In de getoonde uitvoer van de laatste twintig Docker-logs waren geen wachtwoorden, tokens of geheime configuratiewaarden zichtbaar. Voor het verzamelen en delen van de bewijsstukken werd een privacycontrole uitgevoerd. Dit is geen volledige beveiligingsaudit.
 3.12 Beperkingen en conclusie van het broncodeonderzoek
-De bestaande configuratie maakt onderscheid tussen technische applicatielogs, HTTP-accesslogs en auditregistraties. Samen ondersteunen zij het onderzoek naar authenticatie, rechtencontrole, aanvraagvalidatie en bereikbaarheid.
-
-De belangrijkste beperkingen zijn:
 - Het Python-logformaat bevat niet expliciet een timestamp.
 - Sommige logmeldingen missen aanvraagcontext of details over de uitgevoerde wijzigingen.
 - Er is geen aangetoonde centrale logverzameling of formeel bewaarbeleid.
 - Een algemene update- of auditmelding bewijst niet dat elk veld succesvol gewijzigd werd.
 - Een succesvolle healthcheck bewijst niet dat alle functionaliteiten correct werken.
-De praktische tests hieronder tonen aan welke informatie daadwerkelijk beschikbaar was bij een normaal verzoek, een geweigerde actie en een serverfout.
 4. Praktisch loggingonderzoek en incidentanalyse
 4.1 Voorbereiding en reproduceerbaarheid
-De praktische tests werden uitgevoerd via de bestaande Docker Compose-omgeving op poort 5001, met demoaccounts en testaanvragen. De container en het bestaande databasevolume werden behouden. De applicatie werd geopend via http://127.0.0.1:5001.
-
-Om gebeurtenissen terug te vinden werden de volgende commando's gebruikt:
+De praktische tests werden uitgevoerd via de bestaande Docker Compose-omgeving op poort 5001, met demoaccounts en testaanvragen. De container en het bestaande databasevolume werden behouden.
 docker compose ps
 docker logs --tail=100 novadesk-app
 docker compose logs --tail=100 app
 docker compose logs --timestamps --tail=100 app
-Wie deze tests opnieuw uitvoert, kan andere aanvraag-ID's, tijdstippen en counterwaarden zien. Gebruik een testomgeving en voer geen seed/reset uit op een database waarvan de gegevens behouden moeten blijven.
+Bij herhaling kunnen aanvraag-ID's, tijdstippen en counterwaarden verschillen. Gebruik een testomgeving en voer geen seed/reset uit op een database waarvan de gegevens behouden moeten blijven.
 4.2 INFO – Normale gebruikersactiviteiten
-Reproduceerstappen
 1. Meld aan met een geldig demoaccount.
 2. Open de aanvragenlijst.
-3. Open een bestaande aanvraag (tijdens het onderzoek werd onder andere aanvraag 26 gebruikt).
+3. Open een bestaande aanvraag (onder andere aanvraag 26).
 4. Raadpleeg de containerlogs.
 Verwacht: de login en het openen van de aanvraag worden geregistreerd als normale activiteiten.
 
-Effectief: beide INFO-meldingen werden aangetroffen. De broncode van de detailroute gebruikt het berichtformaat Request %s opened by %s, met het aanvraag-ID en het e-mailadres van de gebruiker.
+Effectief: beide INFO-meldingen werden aangetroffen. De detailroute gebruikt Request %s opened by %s, met aanvraag-ID en e-mailadres.
 
-Interpretatie: IT Support kan hiermee bevestigen dat bepaalde activiteiten zijn geregistreerd. De melding over het openen van een aanvraag wordt vóór het renderen van de detailpagina geschreven; ze bewijst daarom niet zelfstandig dat de volledige pagina succesvol is weergegeven.
+Interpretatie: de melding wordt vóór het renderen van de detailpagina geschreven; ze bewijst niet zelfstandig dat de volledige pagina succesvol is weergegeven.
 
 4.3 WARNING – Mislukte login en ongeoorloofde bewerking
-Reproduceerstappen
 1. Meld af en probeer aan te melden met een onjuist wachtwoord.
 2. Meld daarna correct aan als viewer.
 3. Open een aanvraag en klik op Edit.
 4. Raadpleeg de Docker-logs.
-Verwacht: een onjuiste login wordt geweigerd. Een viewer mag een aanvraag niet bewerken.
+Verwacht: onjuiste login en ongeoorloofde edit worden geweigerd.
 
-Effectief: de mislukte login en de ongeoorloofde wijzigingspoging werden geregistreerd met WARNING. De bewerkingspoging resulteerde in HTTP 403 (Action not allowed).
+Effectief: beide WARNING-meldingen werden geregistreerd; de bewerkingspoging resulteerde in HTTP 403 (Action not allowed).
 
-De relevante melding uit de broncode is Unauthorized edit attempt by %s. Eerder werd bij het onderzoek van klacht K-004 op de lokale applicatie de volgende melding aangetroffen:
+Eerder aangetroffen logmelding bij K-004:
 WARNING app Unauthorized edit attempt by victor.viewer@novadesk.local
-Deze melding bevestigt dat de toegangscontrole een poging registreert. De 403-response bevestigt de weigering van deze specifieke actie. De editknop blijft echter zichtbaar voor de viewer, waardoor de interface verwarrend kan zijn. Uit deze test kan niet worden afgeleid dat alle andere rechtencontroles correct zijn.
+De 403-response bevestigt de weigering van deze specifieke actie. De editknop blijft zichtbaar voor de viewer. Deze test bewijst niet dat alle overige rechtencontroles correct zijn.
 
-Impact: verwarring voor gebruikers met beperkte rechten; de onderzochte backendcontrole weigert de wijziging.
-
-Gekoppeld issue: #4 – K-004 – Viewer permissions.
+Impact: verwarring voor gebruikers met beperkte rechten; de onderzochte backendcontrole weigert de wijziging. Gekoppeld aan Issue #4 – K-004.
 
 4.4 ERROR – Aanvraag zonder titel veroorzaakt HTTP 500
 Dit is het centrale foutscenario van het monitoringonderzoek.
 Eigenschap	Waarde
 Scenario	Nieuwe aanvraag verzenden zonder titel
-Omgeving	Docker Compose, NovaDesk op poort 5001
-Verwacht gedrag	Het formulier toont een duidelijke validatiemelding bij het verplichte veld; de ongeldige aanvraag wordt niet verwerkt als succesvolle indiening.
-Effectief gedrag	De gebruiker krijgt een HTTP 500-foutpagina. In de applicatielogs verschijnt een ERROR en een ValueError.
-Impact	De gebruiker krijgt geen bruikbare aanwijzing welk veld moet worden ingevuld en kan de indiening niet normaal afronden.
-Voorgestelde prioriteit	Hoog voor de functionele formulierfout; monitoringopvolging via K-011.
-Status	Gereproduceerd en gedocumenteerd; geen fix geïmplementeerd.
+Omgeving	Docker Compose, poort 5001
+Verwacht gedrag	Duidelijke validatiemelding bij het verplichte veld; geen succesvolle indiening
+Effectief gedrag	HTTP 500, ERROR en ValueError
+Impact	De gebruiker krijgt geen bruikbare aanwijzing welk veld moet worden ingevuld
+Voorgestelde prioriteit	Hoog voor de functionele formulierfout; monitoringopvolging via K-011
+Status	Gereproduceerd en gedocumenteerd; geen fix geïmplementeerd
 Reproduceerstappen
 1. Meld aan met een account dat aanvragen mag aanmaken.
 2. Open New Request.
 3. Laat de titel leeg en vul de overige benodigde velden met geldige testgegevens in.
 4. Klik op Save.
 5. Bekijk de foutpagina en raadpleeg direct de applicatie- en accesslogs.
-6. Controleer vervolgens opnieuw /health en de containerstatus.
-Relevante foutinformatie
-
-De praktische test bevestigde de volgende logfragmenten en response (geen gereconstrueerde timestamps of volledige traceback):
+6. Controleer opnieuw /health en de containerstatus.
+Relevante foutinformatie: bevestigde fragmenten en response (geen gereconstrueerde timestamps of volledige traceback):
 ERROR
 ValueError: title is required
 POST /requests/new – HTTP 500
-De fout wordt zichtbaar in de applicatielogs, de accesslog en de browser. De servicecode in app/services.py registreert de ontbrekende titel en veroorzaakt een ValueError. De bevestigde HTTP 500 toont dat de ongeldige invoer tijdens deze test niet werd afgehandeld met een duidelijke validatiemelding.
+De servicecode in app/services.py registreert de ontbrekende titel en veroorzaakt een ValueError. De bevestigde HTTP 500 toont dat de ongeldige invoer tijdens deze test niet werd afgehandeld met een duidelijke validatiemelding.
 
-Interpretatie: de ontbrekende titel is de aanleiding voor de exception. Een serverfout bij voorspelbaar ongeldige invoer wijst hier op onvoldoende foutafhandeling of formuliervalidatie. De traceback helpt de technische oorzaak te lokaliseren. De logs bewijzen niet dat de database onbereikbaar is, dat alle aanvragen mislukken of dat er bij andere invoer geen fout kan optreden.
+De logs bewijzen niet dat de database onbereikbaar is, dat alle aanvragen mislukken of dat er bij andere invoer geen fout kan optreden.
 
-Volgende stap: server-side validatie voorzien met een begrijpelijke veldmelding, de foutafhandeling verbeteren en regressietests toevoegen. Daarna het scenario opnieuw uitvoeren en controleren dat een ongeldige aanvraag geen HTTP 500 meer veroorzaakt. Deze verbeteringen zijn voorstellen, geen geïmplementeerde fixes.
+Volgende stap: server-side validatie met een begrijpelijke veldmelding, verbeterde foutafhandeling en regressietests. Daarna opnieuw testen. Deze verbeteringen zijn voorstellen, geen geïmplementeerde fixes.
 
-Dit scenario sluit aan bij de formuliervaststellingen tijdens K-002 / Issue #3 en toont de monitoringbeperking uit K-011 / Issue #5. De technische opvolging is gekoppeld aan Issue #8.
+Dit scenario sluit aan bij K-002 / Issue #3 en toont de monitoringbeperking uit K-011 / Issue #5. De technische opvolging is gekoppeld aan Issue #8.
+
 4.5 Docker- en Docker Compose-logs
-Beide logmethodes werden praktisch gecontroleerd:
 docker logs --tail=100 novadesk-app
 docker compose logs --tail=100 app
-Met Docker worden de logs van de benoemde container opgehaald. Met Compose worden de logs van de service app opgevraagd vanuit het project. De beide commando's geven toegang tot de logoutput van dezelfde onderzochte container. Compose voegt een herkenbare servicenaam of containernaam toe aan de uitvoer.
+Docker haalt de logs van de benoemde container op; Compose vraagt de logs van service app op. Beide geven toegang tot de logoutput van dezelfde onderzochte container. Met --tail kan de uitvoer beperkt worden en met --timestamps kunnen extra tijdstippen worden toegevoegd. Met docker compose logs -f app kan de uitvoer live gevolgd worden; Ctrl+C beëindigt alleen het volgen van de logs.
 
-Bij een fout kan de relevante uitvoer worden beperkt met --tail, en kunnen tijdstippen worden toegevoegd met --timestamps. Eventueel kan met docker compose logs -f app de uitvoer live gevolgd worden; stoppen met Ctrl+C beëindigt alleen het volgen van de logs.
 5. Healthcheck en metrics
 5.1 Healthcheck in normale toestand
-De bestaande endpoint werd geopend in de browser en gecontroleerd via:
 curl -i http://127.0.0.1:5001/health
-Het bevestigde resultaat is HTTP 200 met de volgende JSON-response:
+Bevestigde HTTP 200-response:
 {"app":"NovaDesk Request Tracker","status":"ok"}
 
 5.2 Healthcheck na een applicatiefout
-Na de HTTP 500-fout uit hoofdstuk 4 werd de healthcheck opnieuw bevraagd. Ook werd de containerstatus gecontroleerd.
 curl -i http://127.0.0.1:5001/health
 docker compose ps
 docker inspect novadesk-app --format '{{.State.Health.Status}}'
@@ -426,29 +405,26 @@ Healthcheck na de fout	HTTP 200
 Docker-container na de fout	healthy
 
 5.3 Technische analyse van /health
-Uit het broncodeonderzoek van de bestaande healthcheck blijkt dat de endpoint een vaste positieve status teruggeeft wanneer de route bereikt en uitgevoerd kan worden. Er is geen databasecontrole in de onderzochte healthcheck.
+Uit het broncodeonderzoek blijkt dat de endpoint een vaste positieve status teruggeeft als de route bereikt en uitgevoerd kan worden. Er is geen databasecontrole.
 
-Wat de endpoint wel aantoont: de webapplicatie kan op het meetmoment deze specifieke HTTP-route beantwoorden.
+Wel: de webapplicatie kan op het meetmoment deze specifieke HTTP-route beantwoorden.
 
-Wat de endpoint niet aantoont:
+Niet:
 - Dat de databaseverbinding werkt of alle databasetabellen beschikbaar zijn.
 - Dat aanmelden, aanvragen aanmaken, zoeken en wijzigen correct werken.
-- Dat de gebruikersrechten in alle situaties correct worden toegepast.
+- Dat alle gebruikersrechten correct toegepast worden.
 - Dat er geen HTTP 500-responses op andere routes optreden.
-De praktische test ondersteunt daarmee klacht K-011. De applicatie blijft bereikbaar terwijl een bedrijfsfunctionaliteit faalt. Er werd geen database-uitval gesimuleerd; de afwezigheid van de databasecontrole werd vastgesteld via broncodeonderzoek, niet via een storingstest.
-
-Een eenvoudige uitbreiding zou zijn om de databasebereikbaarheid afzonderlijk te controleren, naast de bestaande bereikbaarheidscontrole. Dit werd niet geïmplementeerd.
+De praktische test ondersteunt K-011. Er werd geen database-uitval gesimuleerd; de afwezigheid van de databasecontrole werd vastgesteld via broncodeonderzoek. Een afzonderlijke databasebereikbaarheidscontrole is een voorstel, geen geïmplementeerde uitbreiding.
 5.4 Prometheus-metrics
-De endpoint werd bevraagd via de browser en terminal:
 curl -s http://127.0.0.1:5001/metrics
-De bestaande metric heet novadesk_requests_total. Dit is een counter voor geregistreerde HTTP-requests met de labels method en path. De praktische metingen gaven de volgende resultaten voor GET /health:
-Meetmoment	Waarde
+De metric novadesk_requests_total is een counter voor geregistreerde HTTP-requests met labels method en path.
+Meetmoment	Waarde GET /health
 Voor de handmatige controles	378.0
 Na de handmatige controles	383.0
 Aanvullende controle	402.0
-Het eerste verschil bedraagt vijf requests. Tijdens de meting konden ook automatische containerhealthchecks plaatsvinden; uit de counter alleen kan niet exact worden afgeleid welke aanvragen handmatig waren.
+Het eerste verschil bedraagt vijf requests. Tijdens de meting konden ook automatische containerhealthchecks plaatsvinden; de counter alleen toont niet exact welke aanvragen handmatig waren.
 
-Een selectie uit de daadwerkelijk aangeleverde terminaloutput van de aanvullende controle:
+Selectie uit de daadwerkelijk aangeleverde terminaloutput:
 # HELP novadesk_requests_total Total HTTP requests observed by the simple metrics endpoint
 # TYPE novadesk_requests_total counter
 novadesk_requests_total{method="GET",path="/health"} 402.0
@@ -457,14 +433,13 @@ novadesk_requests_total{method="GET",path="/dashboard"} 11.0
 novadesk_requests_total{method="GET",path="/metrics"} 9.0
 novadesk_requests_total{method="POST",path="/requests/new"} 2.0
 
-De stijging toont aan dat verzoeken worden geteld. De metric bevat zowel GET als POST en toont activiteit per URL-pad. Het ontbreken van een statuscodelabel werd eveneens bevestigd.
 5.5 Beperkingen van de metrics
-- Er is geen statuscodelabel waarmee succesvolle responses van HTTP 403- of 500-responses kunnen worden onderscheiden.
-- De counter alleen meet geen verwerkingstijd of functionele correctheid.
-- Concrete aanvraag-ID's in URL-paden kunnen bij veel verschillende aanvragen voor veel afzonderlijke tijdreeksen zorgen.
+- Er is geen statuscodelabel waarmee HTTP 200-, 403- en 500-responses onderscheiden kunnen worden.
+- De counter meet geen verwerkingstijd of functionele correctheid.
+- Concrete aanvraag-ID's in URL-paden kunnen voor veel tijdreeksen zorgen.
 - Automatische healthchecks en statische bestanden tellen mee en kunnen een algemeen foutpercentage beïnvloeden.
-- De bestaande in-process counter kan bij een herstart worden gereset; historische opslag en scraping door een afzonderlijke Prometheus-server werden niet aangetoond.
-De endpoint is nuttig om verzoekactiviteit zichtbaar te maken, maar kan zonder aanvullende instrumentatie geen HTTP 500-foutpercentage leveren. Voor de voorgestelde alert wordt daarom een extra statuslabel en afzonderlijke monitoringinfrastructuur voorzien.
+- De in-process counter kan bij een herstart worden gereset. Historische opslag en scraping door een aparte Prometheus-server werden niet aangetoond.
+De endpoint maakt verzoekactiviteit zichtbaar, maar kan zonder aanvullende instrumentatie geen HTTP 500-foutpercentage leveren.
 6. Alertingvoorstel
 6.1 Doel van de alert
 Tijdens het onderzoek naar klacht K-011 werd vastgesteld
@@ -534,7 +509,7 @@ metric worden berekend.
 6.5 Technische voorwaarden
 Voor automatische uitvoering van de voorgestelde
 alert zijn de volgende uitbreidingen noodzakelijk:
-- HTTP-statuscodes registreren als extra metriclabel, op basis van de werkelijk afgehandelde HTTP-response (ook bij exceptions).
+- HTTP-statuscodes registreren als extra metriclabel op basis van de werkelijk afgehandelde HTTP-response (ook bij exceptions).
 - Prometheus configureren om /metrics periodiek
   uit te lezen.
 - De voorgestelde alertregel configureren.
@@ -558,7 +533,8 @@ groups:
           description: "More than 5% of requests returned HTTP 500 during the last 5 minutes."
 Deze YAML-configuratie is uitsluitend een technisch
 voorstel. De alertregel is niet actief geïmplementeerd
-in de huidige monitoringomgeving. Bij een periode zonder verkeer levert de ratio geen bruikbaar foutpercentage op. Automatische healthchecks kunnen het algemene foutpercentage verdunnen; bij verdere verfijning kan een aparte alert voor bedrijfsroutes worden overwogen.
+in de huidige monitoringomgeving. Bij een periode zonder verkeer levert de ratio geen bruikbaar foutpercentage op. Automatische healthchecks kunnen het algemene foutpercentage verdunnen; een aparte alert voor bedrijfsroutes kan een nuttige verfijning zijn.
+
 6.7 Verwachte operationele meerwaarde
 De voorgestelde alert kan IT Support helpen om:
 - Functionele applicatiefouten sneller te detecteren.
@@ -666,7 +642,7 @@ Relevante issues:
 - Issue #4 - K-004 - Viewer permissions
 - Issue #5 - K-011 - Healthcheck and monitoring
 - Issue #8 - CI/CD, logging and monitoring
-Project Board · Repository · [Klachtenanalyse](03-analyse-gebruikersklachten.md)
+Project Board
 
 De status van een onderzoeksissue moet duidelijk onderscheiden worden van de technische oplossing van het onderliggende probleem. Een gedocumenteerde gebruikersklacht betekent niet automatisch dat de betreffende softwarefout werd opgelost.
 7.9 Conclusie
@@ -695,31 +671,31 @@ Statuscodelabel ontbreekt	Bevestigd
 Geen databasecontrole in healthcheckbroncode	Bevestigd
 Alle 17 praktische controles werden bevestigd. De vier theoretische alertscenario's gaven eveneens het verwachte resultaat. De alert werd niet in productie of in een actieve Prometheus-omgeving getest.
 8.2 Bewijsstukken
-De 23 screenshots uit het eigen onderzoek staan in de map [screenshots/monitoring](../screenshots/monitoring/). De screenshots zijn hierboven opgenomen bij de bijbehorende technische vaststellingen. Bij de eindcontrole werden de bestandsnamen, de weergave in Markdown, privacy en de Git-status gecontroleerd.
+De 23 screenshots uit het eigen onderzoek staan in de map screenshots/monitoring. De afbeeldingen zijn direct bij de bijbehorende technische vaststellingen geplaatst.
 Nr.	Bewijsstuk	Onderdeel
-01	01-info-log.png	INFO
-02	02-warning-log.png	WARNING
-03	03-error-log.png	ERROR
-04	04-docker-logs.png	Docker
-05	05-compose-logs.png	Docker Compose
-06	06-healthcheck.png	Normale healthcheck
-07	07-application-error.png	HTTP 500
-08	08-health-after-error.png	Healthcheck na fout
-09	09-metrics.png	Metrics
-10	10-alert-rule.png	Theoretisch alertvoorstel
-11	11-logging-configuration.png	Python-loggingconfiguratie
-12	12-logging-source-overview.png	Loggingaanroepen
-13	13-service-error-logging.png	Servicefouten
-15	15-docker-logging-driver.png	Docker logging driver
-16	16-routes-logging.png	Routelogging
-17	17-logging-counts.png	Aantallen loggingaanroepen
-18	18-error-handlers.png	HTTP-foutafhandeling
-19	19-auditlog-model.png	Auditmodel
-20	20-auditlog-function.png	Auditfunctie
-21	21-auditlog-update.png	Audit bij wijziging
-22	22-auditlog-limitation.png	Auditbeperking
-23	23-auditlog-application.png	Auditoverzicht
-24	24-gunicorn-logging-config.png	Gunicorn
+01	[01-info-log.png](../screenshots/monitoring/01-info-log.png)	INFO-logging
+02	[02-warning-log.png](../screenshots/monitoring/02-warning-log.png)	WARNING-logging
+03	[03-error-log.png](../screenshots/monitoring/03-error-log.png)	ERROR-logging
+04	[04-docker-logs.png](../screenshots/monitoring/04-docker-logs.png)	Docker-logs
+05	[05-compose-logs.png](../screenshots/monitoring/05-compose-logs.png)	Docker Compose-logs
+06	[06-healthcheck.png](../screenshots/monitoring/06-healthcheck.png)	Normale healthcheck
+07	[07-application-error.png](../screenshots/monitoring/07-application-error.png)	HTTP 500-foutpagina
+08	[08-health-after-error.png](../screenshots/monitoring/08-health-after-error.png)	Healthcheck na de fout
+09	[09-metrics.png](../screenshots/monitoring/09-metrics.png)	Prometheus-metrics
+10	[10-alert-rule.png](../screenshots/monitoring/10-alert-rule.png)	Theoretisch alertvoorstel
+11	[11-logging-configuration.png](../screenshots/monitoring/11-logging-configuration.png)	Centrale loggingconfiguratie
+12	[12-logging-source-overview.png](../screenshots/monitoring/12-logging-source-overview.png)	Overzicht van loggingaanroepen
+13	[13-service-error-logging.png](../screenshots/monitoring/13-service-error-logging.png)	ERROR-logging in services.py
+15	[15-docker-logging-driver.png](../screenshots/monitoring/15-docker-logging-driver.png)	Docker logging driver
+16	[16-routes-logging.png](../screenshots/monitoring/16-routes-logging.png)	INFO- en WARNING-logging in routes.py
+17	[17-logging-counts.png](../screenshots/monitoring/17-logging-counts.png)	Aantal expliciete loggingaanroepen
+18	[18-error-handlers.png](../screenshots/monitoring/18-error-handlers.png)	HTTP-error handlers
+19	[19-auditlog-model.png](../screenshots/monitoring/19-auditlog-model.png)	AuditLog-databasemodel
+20	[20-auditlog-function.png](../screenshots/monitoring/20-auditlog-function.png)	Functie voor auditlogging
+21	[21-auditlog-update.png](../screenshots/monitoring/21-auditlog-update.png)	Auditlogging bij het bijwerken van aanvragen
+22	[22-auditlog-limitation.png](../screenshots/monitoring/22-auditlog-limitation.png)	Ontbrekende afzonderlijke auditregistratie voor commentaar
+23	[23-auditlog-application.png](../screenshots/monitoring/23-auditlog-application.png)	Auditoverzicht in de applicatie
+24	[24-gunicorn-logging-config.png](../screenshots/monitoring/24-gunicorn-logging-config.png)	Gunicorn-loggingconfiguratie
 Nummer 14 was een optioneel bewijsstuk en werd niet opgenomen. Er is geen verwijzing naar een ontbrekend screenshot.
 8.3 Conclusie
 Het onderzoek toont aan dat NovaDesk over bruikbare applicatielogs, accesslogs, auditregistraties, een healthcheck en eenvoudige metrics beschikt. De logs maakten het mogelijk een HTTP 500-fout door een ontbrekende titel te koppelen aan een ValueError, en een HTTP 403 aan een geweigerde bewerkingspoging.
@@ -728,11 +704,12 @@ De healthcheck bleef na de functionele fout positief en de container bleef healt
 
 De belangrijkste aanbevolen vervolgstappen zijn veldvalidatie en duidelijke foutmeldingen, uitbreiding van de healthcheck met een afzonderlijke databasecontrole, registratie van HTTP-statuscodes in metrics, het activeren en testen van de voorgestelde alertregel en het verbeteren van auditregistraties. Deze voorstellen kunnen via de gekoppelde issues verder worden opgevolgd; de onderliggende softwarefouten werden tijdens dit onderzoek niet opgelost.
 8.4 Verdere opvolging en documentatie
-- Issue #3 – K-002
-- Issue #4 – K-004
-- Issue #5 – K-011
+- Issue #3 – K-002 – Missing confirmation
+- Issue #4 – K-004 – Viewer permissions
+- Issue #5 – K-011 – Healthcheck and monitoring
 - Issue #8 – CI/CD, logging and monitoring
-- Project Board
+- GitHub Project Board
+- [Analyse gebruikersklachten](03-analyse-gebruikersklachten.md)
 - [Docker-documentatie](04-docker.md)
 - [CI/CD-documentatie](05-ci-cd.md)
 - [README](../README.md)
