@@ -592,8 +592,6 @@ de succesvolle uitvoering van de tests niet.
 De automatische tests en handmatige controles
 vormen afzonderlijke bewijsstukken.
 
-## Bewijsstukken
-
 22. Conclusie
 Voor NovaDesk Request Tracker werd een werkende CI/CD-pipeline opgezet met GitHub Actions, pytest, Docker en GitHub Container Registry.
 
