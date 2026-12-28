@@ -77,7 +77,7 @@ python -m pytest -v
 6.1 Testresultaten
 Controle	Resultaat
 Lokale uitvoering van pytest	Succesvol
-Aantal geslaagde tests	15
+Aantal geslaagde tests	8
 Automatische uitvoering via GitHub Actions	Succesvol
 De bestaande tests vormen een basiscontrole voor de applicatie.
 
@@ -134,7 +134,7 @@ GitHub Actions-overzicht
 Onderdeel	Resultaat
 Installatie van Python-dependencies	Succesvol
 Automatische pytest-uitvoering	Succesvol
-Geslaagde Python-tests	15
+Geslaagde Python-tests	8
 Automatische Docker build	Succesvol
 Uitgebreide pipeline met GHCR-publicatie	Succesvol
 8.3 Bewijsstukken
@@ -366,7 +366,7 @@ Het probleem werd praktisch opgelost door de authenticatiemethode aan te passen.
 18. Security en governance
 Bij de CI/CD-implementatie werd rekening gehouden met beveiliging en toegangsbeheer.
 Maatregel	Doel
-Openbare GitHub-repository: de broncode en projectdocumentatie zijn toegankelijk voor de lector. Gevoelige configuratiegegevens en persoonlijke toegangstokens worden niet gepubliceerd.
+Private GitHub-repository	Beperken van toegang tot de broncode
 Private GHCR-package	Beperken van toegang tot Docker-images
 GITHUB_TOKEN	Automatische authenticatie zonder hardcoded persoonlijk token
 Jobgebonden package-rechten	Beperken van workflowrechten
@@ -380,127 +380,23 @@ Persoonlijke toegangstokens mogen nooit worden toegevoegd aan de repository.
 
 Wanneer een token niet langer nodig is, kan het worden ingetrokken via de GitHub-accountinstellingen.
 
-De GitHub-repository werd openbaar gemaakt om de
-broncode, documentatie, issues en CI/CD-resultaten
-toegankelijk te maken voor de lector.
-
-Tijdens het GHCR-onderzoek bleef de container-package
-private. Toegang tot deze package wordt afzonderlijk
-beheerd.
-
-Voor de eindindiening moet worden gecontroleerd of
-de lector toegang heeft tot het GitHub Project Board
-en de gepubliceerde container-image.
-
+Voor de lector moet afzonderlijk worden gecontroleerd of de noodzakelijke toegang tot de private repository, het Project Board en de package beschikbaar is.
 19. Overzicht van bewijsstukken
-
 Alle CI/CD-screenshots bevinden zich in:
 screenshots/ci-cd/
-## Bewijsstukken CI/CD en GitHub Container Registry
-
-Onderstaande screenshots documenteren de verschillende
-fasen van de CI/CD-implementatie, automatische tests,
-Docker-build, imagepublicatie en functionele verificatie.
-
-### 1. Lokale automatische tests
-
-Bewijs van de uitvoering van pytest in de lokale
-ontwikkelomgeving.
-
-![Lokale pytest-tests](../screenshots/ci-cd/01-local-pytest.png)
-
-### 2. GitHub Actions workflowconfiguratie
-
-Configuratie van de automatische CI/CD-workflow,
-inclusief tests, Docker-build en imagepublicatie.
-
-![Workflowconfiguratie](../screenshots/ci-cd/02-workflow-config.png)
-
-![Aanvullende workflowconfiguratie](../screenshots/ci-cd/02.2-workflow-config.png)
-
-### 3. GitHub Actions-overzicht
-
-Overzicht van de uitgevoerde CI/CD-pipelines.
-
-![GitHub Actions-overzicht](../screenshots/ci-cd/03-actions-overview.png)
-
-### 4. Succesvolle pipeline
-
-Bewijs van een succesvol uitgevoerde CI/CD-pipeline.
-
-![Succesvolle CI/CD-pipeline](../screenshots/ci-cd/04-successful-pipeline.png)
-
-### 5. Automatische testresultaten
-
-Bewijs dat de automatische pytest-tests werden
-uitgevoerd binnen GitHub Actions.
-
-![Automatische testresultaten](../screenshots/ci-cd/05-test-results.png)
-
-### 6. Automatische Docker image build
-
-Bewijs van de automatische Docker-build binnen
-de CI/CD-pipeline.
-
-![Docker image build](../screenshots/ci-cd/06-docker-build.png)
-
-### 7. Publicatie naar GitHub Container Registry
-
-Bewijs van de publicatie van de Docker-image
-naar GitHub Container Registry.
-
-![GHCR-publicatie](../screenshots/ci-cd/07-ghcr-publish.png)
-
-### 8. GitHub Packages
-
-Overzicht van de gepubliceerde container-image
-binnen GitHub Packages.
-
-![GitHub Packages](../screenshots/ci-cd/08-github-packages.png)
-
-### 9. Docker image downloaden
-
-Bewijs dat de gepubliceerde container-image
-succesvol werd opgehaald uit GitHub Container
-Registry na authenticatie met een classic
-personal access token.
-
-![Docker image pull](../screenshots/ci-cd/09-image-pull.png)
-
-### 10. Gepubliceerde container-image uitvoeren
-
-Bewijs dat de gepubliceerde image lokaal
-werd uitgevoerd in een afzonderlijke
-testcontainer.
-
-![Uitgevoerde GHCR-image](../screenshots/ci-cd/10-published-image-running.png)
-
-### 11. Runtimeverificatie
-
-Aanvullend bewijs van de verificatie van de
-gepubliceerde container-image en de werking
-van de applicatie.
-
-![GHCR-runtimeverificatie](../screenshots/ci-cd/13-ghcr-runtime-verification.png)
-
-### Overzicht van relevante links
-
-- [GitHub Actions workflow](../.github/workflows/ci-cd.yml)
-- [GitHub Actions-overzicht](https://github.com/veronikabiegel/novadesk-request-tracker/actions)
-- [Succesvolle GHCR-pipeline](https://github.com/veronikabiegel/novadesk-request-tracker/actions/runs/51347339517)
-- [Definitieve pipelineverificatie – run #7](https://github.com/veronikabiegel/novadesk-request-tracker/actions/runs/52300497296)
-- [GitHub Container Registry package](https://github.com/veronikabiegel/novadesk-request-tracker/pkgs/container/novadesk-request-tracker)
-- [Issue #8 – CI/CD, logging and monitoring](https://github.com/veronikabiegel/novadesk-request-tracker/issues/8)
-- [GitHub Project Board](https://github.com/users/veronikabiegel/projects/2)
-
-### Container-image
-
-De gepubliceerde container-image is beschikbaar via:
-
-`ghcr.io/veronikabiegel/novadesk-request-tracker:latest`
-
-Toegang tot een private container-image vereist
-de juiste authenticatie en toegangsrechten.
+Bestand	Beschrijving
+01-local-pytest.png	Lokale automatische tests
+02-workflow-config.png	GitHub Actions-configuratie
+03-actions-overview.png	Overzicht van workflowuitvoeringen
+04-successful-pipeline.png	Succesvolle CI-pipeline
+05-test-results.png	Automatische Python-testresultaten
+06-docker-build.png	Automatische Docker build
+07-ghcr-publish.png	Publicatie naar GitHub Container Registry
+08-github-packages.png	Gepubliceerde GitHub Package
+09-image-pull.png	Succesvolle download van de gepubliceerde image
+10-published-image-running.png	Werkende applicatie vanuit de GHCR-image
+13-ghcr-runtime-verification.png	Aanvullende runtimeverificatie
+In totaal werden tien geplande bewijsstukken en één aanvullend bewijsstuk verzameld.
 20. Projectmanagement
 De CI/CD-implementatie werd opgevolgd via GitHub Issues en het GitHub Project Board.
 Onderdeel	Referentie
@@ -527,71 +423,6 @@ Deployment naar een testomgeving	Automatische beschikbaarstelling voor testers
 Geautomatiseerde rollback	Herstel naar een vorige applicatieversie
 Uitgebreidere monitoring	Snellere detectie van operationele problemen
 Deze verbeteringen worden beschouwd als mogelijke toekomstige uitbreidingen en zijn niet allemaal geïmplementeerd binnen het huidige project.
-
-## Pipeline-resultaten
-
-### Definitieve pipelineverificatie
-
-Op 28 december 2026 werd de CI/CD-pipeline opnieuw
-uitgevoerd na het corrigeren van bestandsnamen en
-screenshotpaden.
-
-| Controle | Resultaat |
-|---|---|
-| Workflow | NovaDesk CI/CD |
-| Pipeline-run | #7 |
-| Commit | d697bf9 |
-| Branch | main |
-| Python tests | Succesvol |
-| Docker image build | Succesvol |
-| GHCR-publicatie | Succesvol |
-| Totale uitvoeringsduur | 2 minuten en 32 seconden |
-| Eindstatus | Success |
-
-[Bekijk succesvolle pipeline-run #7](https://github.com/veronikabiegel/novadesk-request-tracker/actions/runs/52300497296)
-
-Na deze succesvolle uitvoering werden verdere
-documentatieverbeteringen doorgevoerd.
-
-Ook pipeline-runs #8 en #9 werden succesvol afgerond.
-
-- [Pipeline-run #8](https://github.com/veronikabiegel/novadesk-request-tracker/actions/runs/52303073440)
-- [Pipeline-run #9](https://github.com/veronikabiegel/novadesk-request-tracker/actions/runs/52303661950)
-
-GitHub Actions rapporteerde waarschuwingen over
-verouderde Node.js-versies binnen gebruikte Actions.
-
-Deze waarschuwingen verhinderden de succesvolle
-uitvoering van de pipeline niet. Het actualiseren
-van de betrokken Actions-versies vormt een mogelijk
-toekomstig onderhoudspunt.
-
-### Overzicht van testresultaten
-
-Tijdens het project werden automatische tests,
-handmatige functionele controles en CI/CD-pipelines
-uitgevoerd.
-
-| Type controle | Resultaat |
-|---|---|
-| Automatische pytest-tests | 15 geslaagd |
-| pytest-waarschuwingen | 7 |
-| Handmatige GHCR-controles | 8/8 geslaagd |
-| Succesvolle CI/CD-pipelines bij eindcontrole |Minstens 16 |
-
-De automatische tests controleren de applicatie
-via pytest.
-
-De handmatige functionele controles werden uitgevoerd
-op een afzonderlijke Docker-container met de image
-uit GitHub Container Registry.
-
-De zeven pytest-waarschuwingen verhinderden
-de succesvolle uitvoering van de tests niet.
-
-De automatische tests en handmatige controles
-vormen afzonderlijke bewijsstukken.
-
 22. Conclusie
 Voor NovaDesk Request Tracker werd een werkende CI/CD-pipeline opgezet met GitHub Actions, pytest, Docker en GitHub Container Registry.
 
