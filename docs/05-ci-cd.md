@@ -423,6 +423,19 @@ Deployment naar een testomgeving	Automatische beschikbaarstelling voor testers
 Geautomatiseerde rollback	Herstel naar een vorige applicatieversie
 Uitgebreidere monitoring	Snellere detectie van operationele problemen
 Deze verbeteringen worden beschouwd als mogelijke toekomstige uitbreidingen en zijn niet allemaal geïmplementeerd binnen het huidige project.
+
+## Pipeline-resultaten
+
+Bestaande tekst over eerdere pipeline-runs...
+
+### Definitieve pipelineverificatie
+
+Hier komt de volledige Markdown van stap 15.1.3.
+
+## Bewijsstukken
+
+Bestaande screenshots...
+
 22. Conclusie
 Voor NovaDesk Request Tracker werd een werkende CI/CD-pipeline opgezet met GitHub Actions, pytest, Docker en GitHub Container Registry.
 
