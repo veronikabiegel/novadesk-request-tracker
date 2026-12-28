@@ -430,7 +430,31 @@ Bestaande tekst over eerdere pipeline-runs...
 
 ### Definitieve pipelineverificatie
 
-Hier komt de volledige Markdown van stap 15.1.3.
+### Overzicht van testresultaten
+
+Tijdens het project werden automatische tests,
+handmatige functionele controles en CI/CD-pipelines
+uitgevoerd.
+
+| Type controle | Resultaat |
+|---|---|
+| Automatische pytest-tests | 15 geslaagd |
+| pytest-waarschuwingen | 7 |
+| Handmatige GHCR-controles | 8/8 geslaagd |
+| Succesvolle CI/CD-pipelines bij eindcontrole | 7 |
+
+De automatische tests controleren de applicatie
+via pytest.
+
+De handmatige functionele controles werden uitgevoerd
+op een afzonderlijke Docker-container met de image
+uit GitHub Container Registry.
+
+De zeven pytest-waarschuwingen verhinderden
+de succesvolle uitvoering van de tests niet.
+
+De automatische tests en handmatige controles
+vormen afzonderlijke bewijsstukken.
 
 ## Bewijsstukken
 
