@@ -326,8 +326,6 @@ Na het opnieuw aanmaken van de container werd gecontroleerd of dezelfde aanvraag
 
 De persistentietest bevestigde dat de databasegegevens behouden bleven dankzij het afzonderlijke Docker-volume.
 
-![Databasepersistentie](../screenshots/docker/14-database-persistence.png)
-
 ## 13. Vastgestelde technische problemen
 
 ### 13.1 Gunicorn worker timeouts
@@ -343,7 +341,6 @@ De volgende meldingen werden vastgesteld:
 
 De logs toonden dat Gunicorn de betrokken worker stopte en automatisch een nieuwe worker startte.
 
-![Gunicorn worker timeout](../screenshots/docker/15-gunicorn-worker-timeout.png)
 
 ### 13.2 Impact
 
