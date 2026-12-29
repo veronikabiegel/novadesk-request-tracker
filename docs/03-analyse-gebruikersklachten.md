@@ -68,6 +68,7 @@ Het vernieuwen van de pagina lost dit probleem niet op.
 
 Tijdens deze test heb ik geen foutmeldingen vastgesteld in de browserconsole.
 
+
 ### 3.6 Bewijsstukken
 
 De volgende screenshots dienen als bewijs van de vastgestelde problemen:
@@ -157,7 +158,6 @@ De zoekfunctie kan op verschillende manieren verbeterd worden:
 
 **GitHub Issue:** [#1 – K-003 – Search functionality returns incomplete results and fails to reset request list](https://github.com/veronikabiegel/novadesk-request-tracker/issues/1)
 
-**GitHub Issue:** Nog aan te maken.
 
 ### 3.12 Conclusie
 
