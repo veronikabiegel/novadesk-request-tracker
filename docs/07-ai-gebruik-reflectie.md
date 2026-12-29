@@ -148,7 +148,7 @@ Mijn werkzaamheden en onderzoeksresultaten zijn terug te vinden via:
 - [Eigen bewijsstukken](../screenshots/)
 
 
-## 6. Persoonlijke reflectie
+## 7. Persoonlijke reflectie
 
 
 Doorheen dit project heb ik veel bijgeleerd over het technische beheer van een applicatie. In het begin was het niet altijd duidelijk hoe alles in elkaar zat, maar gaandeweg begreep ik beter hoe de projectstructuur, configuratiebestanden en installatieprocessen samenhangen.
