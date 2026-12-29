@@ -297,7 +297,6 @@ Vervolgens kon ik verdergaan met de installatie van de dependencies.
 
 Hieruit heb ik geleerd dat het belangrijk is om eerst te controleren in welke map de terminal geopend is voordat ik installatiecommando's uitvoer.
 
-### 11.4 Eerste functionele observaties
 
 ### 11.4 Eerste functionele observaties
 
