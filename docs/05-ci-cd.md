@@ -247,6 +247,7 @@ Na deze succesvolle uitvoering werden verdere documentatieverbeteringen doorgevo
 - [Pipeline-run #9 – Add test results overview](https://github.com/veronikabiegel/novadesk-request-tracker/actions/runs/52303661950)
 - [Pipeline-run #10 – Enhance CI/CD documentation with screenshots and links](https://github.com/veronikabiegel/novadesk-request-tracker/actions/runs/52304203114)
 - [Pipeline-run #16 – Update CI/CD documentation for repository access](https://github.com/veronikabiegel/novadesk-request-tracker/actions/runs/52306573547)
+- [Pipeline #32 – Successful tests, Docker build and GHCR publishing](https://github.com/veronikabiegel/novadesk-request-tracker/actions/runs/52320859677)
 
 Bij de documentatiecontrole op 28 december 2026 waren minstens 16 succesvolle runs vastgesteld. Het actuele aantal kan wijzigen bij nieuwe commits: [GitHub Actions-overzicht](https://github.com/veronikabiegel/novadesk-request-tracker/actions).
 
