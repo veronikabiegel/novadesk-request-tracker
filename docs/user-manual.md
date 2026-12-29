@@ -55,7 +55,7 @@ Klik bovenaan op **Dashboard**.
 3. Zoek de gewenste aanvraag.
 4. Klik op **View** om de details te openen.
 
-![Lijst met klantaanvragen](../screenshots/user-manual/03-requests-list.png)
+![Lijst met klantaanvragen](../screenshots/user-manual/03-requests.png)
 
 In de lijst vind je:
 
