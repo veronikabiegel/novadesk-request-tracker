@@ -16,7 +16,7 @@ De applicatie bevat gekende beperkingen. Het onderzoeken en documenteren van een
 | [04 – Docker](docs/04-docker.md) | Lokale setup, Dockerfile, Compose en troubleshooting |
 | [05 – CI/CD](docs/05-ci-cd.md) | Tests, GitHub Actions, Docker-build en GHCR-publicatie |
 | [06 – Logging en monitoring](docs/06-logging-monitoring.md) | Foutscenario, logs, healthcheck, metrics en alertingvoorstel |
-| [07 – AI-gebruik en reflectie](docs/07-ai-gebruik-en-reflectie.md) | AI-ondersteuning, eigen bijdrage en controle van de resultaten |
+| [07 – AI-gebruik en reflectie](docs/07-ai-gebruik-reflectie.md) | AI-ondersteuning, eigen bijdrage en controle van de resultaten |
 | [Developer onboarding](docs/developer-onboarding.md) | Uitgebreide technische installatie- en onderhoudsinstructies |
 | [User manual](docs/user-manual.md) | Nederlandstalige handleiding voor eindgebruikers |
 
